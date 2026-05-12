@@ -66,7 +66,7 @@ export const PropheticHub: React.FC = () => {
                 alt="Encuentro Espiritual" 
                 fill 
                 className="object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-[3s]"
-                data-ai-hint="spiritual gathering warm cinematic lighting silhouettes"
+                data-ai-hint="heavenly light spiritual gathering"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90" />
               
