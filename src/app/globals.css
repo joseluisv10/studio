@@ -6,7 +6,6 @@
 @layer base {
   :root {
     /* Fortaleza del Alma Palette */
-    /* Black: #050505 (0 0% 2%) */
     --background: 0 0% 2%;
     --foreground: 46 15% 95%; /* Warm white */
     
@@ -16,18 +15,17 @@
     --popover: 0 0% 4%;
     --popover-foreground: 46 15% 95%;
     
-    /* Divine Gold: #D4AF37 (46 65% 52%) */
+    /* Divine Gold: #D4AF37 */
     --primary: 46 65% 52%;
     --primary-foreground: 0 0% 2%;
     
-    /* Dark Charcoal: #111111 (0 0% 7%) */
     --secondary: 0 0% 7%;
     --secondary-foreground: 46 65% 52%;
     
     --muted: 0 0% 10%;
     --muted-foreground: 46 10% 70%;
     
-    /* Saffron Ember: #F36C3E (15 88% 60%) */
+    /* Saffron Ember */
     --accent: 15 88% 60%;
     --accent-foreground: 0 0% 2%;
     
@@ -38,7 +36,7 @@
     --input: 46 20% 15%;
     --ring: 46 65% 52%;
     
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 }
 
@@ -48,53 +46,75 @@
   }
   body {
     @apply bg-background text-foreground selection:bg-primary/30 selection:text-primary;
+    cursor: default;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline;
+    @apply font-headline tracking-tight;
   }
 }
 
 @layer components {
   .cinematic-glow {
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.2), 0 0 60px rgba(212, 175, 55, 0.1);
   }
   
   .glass-card {
-    @apply bg-black/40 backdrop-blur-xl border border-white/5;
+    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/5;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
   }
   
   .god-ray {
     background: linear-gradient(
       180deg,
       rgba(212, 175, 55, 0.15) 0%,
-      rgba(212, 175, 55, 0) 70%
+      rgba(212, 175, 55, 0.02) 50%,
+      rgba(212, 175, 55, 0) 100%
     );
-    filter: blur(60px);
-    transform: rotate(-15deg);
+    filter: blur(80px);
   }
 
   .text-glow {
-    text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  }
+
+  .mask-radial {
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+  }
+
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes slow-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-.reveal-on-scroll.active {
-  opacity: 1;
-  transform: translateY(0);
+.animate-slow-rotate {
+  animation: slow-rotate 120s linear infinite;
 }
 
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
+::-webkit-scrollbar {
+  width: 6px;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.4);
 }
