@@ -11,7 +11,7 @@ export const Navigation: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 80);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -28,52 +28,60 @@ export const Navigation: React.FC = () => {
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 w-full z-50 transition-all duration-700",
-      isScrolled ? "py-4 bg-background/90 backdrop-blur-2xl border-b border-white/5" : "py-6 md:py-8 bg-transparent"
+      "fixed top-0 left-0 w-full z-50 transition-all duration-1000 ease-in-out",
+      isScrolled ? "py-4 bg-background/95 backdrop-blur-3xl border-b border-white/5" : "py-8 md:py-12 bg-transparent"
     )}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-3 md:gap-4 group cursor-pointer"
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center gap-4 group cursor-pointer"
         >
-          <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary transition-all duration-500 group-hover:scale-110">
-            <Flame className="h-4 w-4 md:h-5 md:w-5 fill-primary" />
+          <div className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary transition-all duration-700 group-hover:scale-110 group-hover:bg-primary/30">
+            <Flame className="h-5 w-5 md:h-6 md:w-6 fill-primary" />
           </div>
-          <div className="flex items-baseline gap-1 md:gap-2">
-            <span className="text-lg md:text-2xl font-headline font-light tracking-widest text-[#F5F5F5] uppercase">
+          <div className="flex items-baseline gap-2">
+            <span className="text-xl md:text-3xl font-headline font-light tracking-[0.2em] text-[#F5F5F5] uppercase">
               Fortaleza
             </span>
-            <span className="text-lg md:text-2xl font-headline italic tracking-tighter text-primary">
+            <span className="text-xl md:text-3xl font-headline italic tracking-tighter text-primary">
               del Alma
             </span>
           </div>
         </motion.div>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-12">
-          <div className="flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-16">
+          <div className="flex items-center gap-10">
             {navLinks.map((link, i) => (
               <motion.a 
                 key={link.name} 
                 href={link.href}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 + 0.5 }}
-                className="text-[10px] font-medium text-foreground/60 hover:text-primary tracking-[0.2em] uppercase transition-all"
+                transition={{ delay: i * 0.1 + 0.5, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                className="text-[11px] font-medium text-foreground/50 hover:text-primary tracking-[0.3em] uppercase transition-all hover:translate-y-[-2px] active:translate-y-[0px]"
               >
                 {link.name}
               </motion.a>
             ))}
           </div>
-          <div className="flex items-center gap-6 ml-4 border-l border-white/10 pl-10">
-            <a href="#" className="text-foreground/40 hover:text-primary transition-colors"><Flame className="h-4 w-4" /></a>
-          </div>
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.5 }}
+            className="flex items-center gap-6 ml-6 border-l border-white/10 pl-12"
+          >
+            <a href="#" className="text-foreground/30 hover:text-primary transition-all hover:scale-110">
+              <Flame className="h-5 w-5" />
+            </a>
+          </motion.div>
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden text-primary p-1" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        <button className="md:hidden text-primary p-2 rounded-full bg-white/5 active:scale-90 transition-transform" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
 
@@ -81,28 +89,34 @@ export const Navigation: React.FC = () => {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 top-[68px] w-full bg-background/98 backdrop-blur-3xl md:hidden overflow-y-auto"
+            initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
+            animate={{ opacity: 1, backdropFilter: 'blur(40px)' }}
+            exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
+            transition={{ duration: 0.6 }}
+            className="fixed inset-0 top-[76px] w-full bg-background/95 md:hidden overflow-y-auto z-40"
           >
-            <div className="flex flex-col gap-8 p-10 pt-16 text-center">
+            <div className="flex flex-col gap-10 p-12 pt-24 text-center">
               {navLinks.map((link, i) => (
                 <motion.a 
                   key={link.name} 
                   href={link.href} 
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="text-3xl font-headline italic text-white hover:text-primary transition-colors"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1, duration: 0.8 }}
+                  className="text-4xl font-headline italic text-white hover:text-primary transition-all active:scale-95"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
                 </motion.a>
               ))}
-              <div className="pt-12 border-t border-white/5 flex justify-center gap-8">
-                <Flame className="h-6 w-6 text-primary/40" />
-              </div>
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.8 }}
+                className="pt-16 border-t border-white/5 flex justify-center gap-10"
+              >
+                <Flame className="h-8 w-8 text-primary/30" />
+              </motion.div>
             </div>
           </motion.div>
         )}

@@ -47,51 +47,51 @@ export const Reflectify: React.FC = () => {
   };
 
   return (
-    <section ref={ref} className="py-20 md:py-32 relative overflow-hidden bg-secondary/20">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+    <section ref={ref} className="py-24 md:py-48 relative overflow-hidden bg-secondary/20">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
       
       <div className="container mx-auto px-6 relative z-10">
         <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={isVisible ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 1.2 }}
-          className="max-w-4xl mx-auto text-center mb-12 md:mb-24 space-y-4 md:space-y-6"
+          initial={{ opacity: 0, y: 40 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl mx-auto text-center mb-16 md:mb-32 space-y-6 md:space-y-10"
         >
-          <div className="inline-flex items-center gap-2 px-4 md:px-6 py-1.5 md:py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-[9px] md:text-[10px] uppercase tracking-[0.3em] font-bold">
-            <Sparkles className="h-3 w-3" />
+          <div className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-[10px] md:text-[12px] uppercase tracking-[0.4em] font-bold">
+            <Sparkles className="h-4 w-4 animate-pulse" />
             <span>Reflexiones del Alma</span>
           </div>
-          <h2 className="text-3xl md:text-7xl font-headline text-white italic">Sabiduría Divina</h2>
-          <p className="text-base md:text-xl text-foreground/50 max-w-2xl mx-auto font-light leading-relaxed">
+          <h2 className="text-4xl md:text-8xl font-headline text-white italic">Sabiduría Divina</h2>
+          <p className="text-lg md:text-2xl text-foreground/50 max-w-3xl mx-auto font-light leading-relaxed italic">
             Convierte tus sentimientos en fortaleza. Sintoniza con principios bíblicos para encontrar la paz que sobrepasa todo entendimiento.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-20 items-stretch max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-10 md:gap-24 items-stretch max-w-6xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -40 }}
             animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 1, delay: 0.2 }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Card className="glass-card p-6 md:p-10 space-y-6 md:space-y-8 h-full flex flex-col justify-between">
-              <div className="space-y-6 md:space-y-8">
-                <div className="space-y-3 md:space-y-4">
-                  <label className="text-[9px] md:text-[10px] font-black text-primary uppercase tracking-[0.3em] block opacity-70">¿Cómo está tu corazón hoy?</label>
+            <Card className="glass-card p-8 md:p-14 space-y-10 md:space-y-12 h-full flex flex-col justify-between border-white/10">
+              <div className="space-y-10 md:space-y-12">
+                <div className="space-y-4 md:space-y-6">
+                  <label className="text-[10px] md:text-[12px] font-black text-primary uppercase tracking-[0.4em] block opacity-80">¿Cómo está tu corazón hoy?</label>
                   <Textarea 
                     placeholder="Ej. Me siento abrumado por las dudas..." 
-                    className="bg-black/40 border-white/5 focus:border-primary/30 min-h-[120px] md:min-h-[140px] text-base md:text-lg p-5 md:p-6 rounded-2xl resize-none transition-all placeholder:text-white/10"
+                    className="bg-black/40 border-white/10 focus:border-primary/50 min-h-[160px] md:min-h-[200px] text-lg md:text-xl p-6 md:p-8 rounded-[2rem] resize-none transition-all placeholder:text-white/10"
                     value={emotion}
                     onChange={(e) => setEmotion(e.target.value)}
                   />
                 </div>
                 
-                <div className="space-y-3 md:space-y-4">
-                  <label className="text-[9px] md:text-[10px] font-black text-primary uppercase tracking-[0.3em] block opacity-70">Versículo Clave (Opcional)</label>
+                <div className="space-y-4 md:space-y-6">
+                  <label className="text-[10px] md:text-[12px] font-black text-primary uppercase tracking-[0.4em] block opacity-80">Versículo Clave (Opcional)</label>
                   <div className="relative">
-                    <BookOpen className="absolute left-5 md:left-6 top-1/2 -translate-y-1/2 h-4 md:h-5 w-4 md:w-5 text-primary/30" />
+                    <BookOpen className="absolute left-6 md:left-8 top-1/2 -translate-y-1/2 h-5 md:h-6 w-5 md:w-6 text-primary/40" />
                     <Input 
                       placeholder="Filipenses 4:13" 
-                      className="bg-black/40 border-white/5 focus:border-primary/30 pl-12 md:pl-14 h-14 md:h-16 rounded-2xl text-base md:text-lg transition-all placeholder:text-white/10"
+                      className="bg-black/40 border-white/10 focus:border-primary/50 pl-16 md:pl-20 h-16 md:h-20 rounded-[2rem] text-lg md:text-xl transition-all placeholder:text-white/10"
                       value={scripture}
                       onChange={(e) => setScripture(e.target.value)}
                     />
@@ -102,52 +102,64 @@ export const Reflectify: React.FC = () => {
               <Button 
                 onClick={handleGenerate}
                 disabled={loading}
-                className="w-full bg-primary hover:bg-primary/80 text-primary-foreground h-14 md:h-20 rounded-2xl cinematic-glow text-base md:text-lg font-bold tracking-widest uppercase mt-6 md:mt-0"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground h-16 md:h-24 rounded-[2rem] cinematic-glow text-lg md:text-2xl font-bold tracking-widest uppercase mt-10 md:mt-0 transition-all hover:scale-[1.02] active:scale-95"
               >
-                {loading ? <Loader2 className="animate-spin mr-2 h-5 w-5" /> : <Sparkles className="mr-2 h-5 w-5" />}
+                {loading ? <Loader2 className="animate-spin mr-3 h-6 w-6" /> : <Sparkles className="mr-3 h-6 w-6" />}
                 {loading ? 'Consultando...' : 'Generar Reflexión'}
               </Button>
             </Card>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 40 }}
             animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 1, delay: 0.4 }}
-            className="relative min-h-[300px] md:min-h-[500px] flex items-center justify-center glass-card rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-12 overflow-hidden"
+            transition={{ duration: 1.2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="relative min-h-[400px] md:min-h-[600px] flex items-center justify-center glass-card rounded-[3rem] p-8 md:p-16 overflow-hidden border-white/10"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
             
             <AnimatePresence mode="wait">
               {reflection ? (
                 <motion.div 
                   key="result"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  className="space-y-6 md:space-y-12 text-center"
+                  initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+                  animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+                  transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-10 md:space-y-16 text-center relative z-10"
                 >
                   <div className="relative">
-                    <Quote className="absolute -top-6 md:-top-12 left-1/2 -translate-x-1/2 h-8 w-8 md:h-16 md:w-16 text-primary/10" />
-                    <div className="text-lg md:text-3xl font-headline text-white leading-relaxed italic px-2">
+                    <Quote className="absolute -top-12 md:-top-20 left-1/2 -translate-x-1/2 h-12 w-12 md:h-24 md:w-24 text-primary/10" />
+                    <div className="text-xl md:text-4xl font-headline text-white leading-[1.6] italic px-4 md:px-8 text-glow">
                       {reflection}
                     </div>
                   </div>
-                  <Button variant="ghost" className="text-primary hover:text-white uppercase tracking-[0.4em] text-[9px] md:text-[10px] font-black" onClick={() => setReflection(null)}>
-                    Nueva Consulta
-                  </Button>
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.8 }}
+                  >
+                    <Button 
+                      variant="ghost" 
+                      className="text-primary hover:text-white uppercase tracking-[0.5em] text-[10px] md:text-[12px] font-black transition-all hover:tracking-[0.7em]" 
+                      onClick={() => setReflection(null)}
+                    >
+                      Nueva Consulta
+                    </Button>
+                  </motion.div>
                 </motion.div>
               ) : (
                 <motion.div 
                   key="placeholder"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="text-center space-y-6 md:space-y-8 opacity-20"
+                  exit={{ opacity: 0 }}
+                  className="text-center space-y-10 md:space-y-12 opacity-30"
                 >
-                  <div className="w-16 h-16 md:w-24 md:h-24 rounded-full border border-dashed border-primary/50 flex items-center justify-center mx-auto animate-slow-rotate">
-                    <Sparkles className="h-6 w-6 md:h-10 md:w-10 text-primary" />
+                  <div className="w-20 h-20 md:w-32 md:h-32 rounded-full border border-dashed border-primary/50 flex items-center justify-center mx-auto animate-slow-rotate">
+                    <Sparkles className="h-8 w-8 md:h-12 md:w-12 text-primary" />
                   </div>
-                  <p className="text-base md:text-xl font-headline italic">Tu reflexión aparecerá aquí...</p>
+                  <p className="text-xl md:text-3xl font-headline italic tracking-wide">Tu reflexión aparecerá aquí...</p>
                 </motion.div>
               )}
             </AnimatePresence>
