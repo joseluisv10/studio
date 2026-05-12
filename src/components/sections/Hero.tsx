@@ -84,22 +84,22 @@ export const Hero: React.FC = () => {
       {/* Premium Editorial Layout */}
       <motion.div 
         style={{ y: textY, opacity: textOpacity }}
-        className="relative z-10 container mx-auto px-6 pt-20"
+        className="relative z-10 container mx-auto px-6 pt-40 md:pt-64"
       >
-        <div className="max-w-6xl mx-auto flex flex-col items-center md:items-start text-center md:text-left gap-12 md:gap-32">
+        <div className="max-w-6xl mx-auto flex flex-col items-center md:items-start text-center md:text-left gap-12 md:gap-24">
           <div className="space-y-6">
             <motion.h1 
               initial={{ opacity: 0, y: 60, filter: 'blur(10px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-6xl sm:text-8xl md:text-9xl lg:text-[12rem] font-headline text-white leading-[0.95] md:leading-[0.85] tracking-tighter"
+              className="text-6xl sm:text-8xl md:text-9xl lg:text-[11rem] font-headline text-white leading-[0.95] md:leading-[0.85] tracking-tighter"
             >
               Refugio de <br className="hidden md:block" />
               <span className="text-primary italic text-glow">paz infinita</span>.
             </motion.h1>
           </div>
           
-          <div className="space-y-12 md:space-y-20 w-full">
+          <div className="space-y-12 md:space-y-16 w-full">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
