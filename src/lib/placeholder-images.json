@@ -4,31 +4,31 @@
       "id": "hero-christ",
       "description": "Cinematic silhouette of Christ in golden divine light",
       "imageUrl": "https://picsum.photos/seed/spirit-1/1920/1080",
-      "imageHint": "Jesus silhouette golden light"
+      "imageHint": "Jesus silhouette"
     },
     {
       "id": "portrait-elena",
-      "description": "Cinematic close-up portrait of a woman showing deep spiritual peace",
-      "imageUrl": "https://picsum.photos/seed/portrait-face-1/800/800",
-      "imageHint": "cinematic woman portrait close-up warm lighting shadows"
+      "description": "Cinematic close-up portrait of a woman showing deep spiritual peace, warm lighting",
+      "imageUrl": "https://picsum.photos/seed/face-woman-1/800/800",
+      "imageHint": "woman portrait"
     },
     {
       "id": "portrait-marcos",
-      "description": "Cinematic close-up portrait of a young man with a look of restored hope",
-      "imageUrl": "https://picsum.photos/seed/portrait-face-2/800/800",
-      "imageHint": "cinematic man portrait close-up warm shadows emotional"
+      "description": "Cinematic portrait of a young man with calm emotional expression, warm golden light, dark premium background, realistic human face, spiritual peace and restoration",
+      "imageUrl": "https://picsum.photos/seed/face-man-young/800/800",
+      "imageHint": "young man"
     },
     {
       "id": "portrait-claudia",
       "description": "Cinematic close-up portrait of an elderly woman with wisdom and tranquility",
-      "imageUrl": "https://picsum.photos/seed/portrait-face-3/800/800",
-      "imageHint": "cinematic elder woman face peaceful warm glow"
+      "imageUrl": "https://picsum.photos/seed/face-woman-elder/800/800",
+      "imageHint": "elderly woman"
     },
     {
       "id": "community-gathering",
       "description": "Emotional spiritual gathering with people praying in warm divine light",
-      "imageUrl": "https://picsum.photos/seed/faith-gathering-99/1200/1600",
-      "imageHint": "spiritual gathering praying silhouettes warm cinematic"
+      "imageUrl": "https://picsum.photos/seed/spiritual-people-1/1200/1600",
+      "imageHint": "people praying"
     }
   ]
 }

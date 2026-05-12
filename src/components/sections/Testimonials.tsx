@@ -13,14 +13,21 @@ const STORIES = [
     role: "Miembro de la Comunidad",
     content: "Perdí mi trabajo y caí en una depresión profunda. Las oraciones de Fortaleza del Alma fueron mi ancla. Hoy tengo un nuevo empleo y una fe más fuerte que nunca.",
     avatarId: "portrait-elena",
-    hint: "cinematic woman portrait close-up warm lighting shadows"
+    hint: "woman portrait"
   },
   {
     name: "Carlos M.",
     role: "Seguidor desde 2024",
     content: "La ansiedad me paralizaba. No podía salir de mi casa. A través de las reflexiones diarias y las oraciones, encontré una paz que no entiendo pero que siento profundamente.",
     avatarId: "portrait-marcos",
-    hint: "cinematic man portrait close-up warm shadows emotional"
+    hint: "young man"
+  },
+  {
+    name: "Claudia S.",
+    role: "Restaurada por Su Gracia",
+    content: "Después de años de distanciamiento familiar, la palabra diaria me dio el valor para perdonar. Mi familia ha sido restaurada y mi corazón por fin descansa.",
+    avatarId: "portrait-claudia",
+    hint: "elderly woman"
   }
 ];
 
@@ -38,13 +45,13 @@ export const Testimonials: React.FC = () => {
           >
             <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] uppercase tracking-[0.2em] font-bold mx-auto mb-4">
               <Star className="h-3 w-3 fill-primary" />
-              <span>Testimonios de Transformación</span>
+              <span>Historias de Esperanza</span>
             </div>
             <h2 className="text-5xl md:text-7xl lg:text-8xl font-headline text-white leading-tight">
               Vidas que Han Sido <span className="text-primary italic">Tocadas</span>
             </h2>
             <p className="text-lg md:text-xl text-foreground/40 max-w-3xl mx-auto font-light leading-relaxed">
-              Historias reales de personas que encontraron esperanza y fortaleza a través de la fe.
+              Historias reales de personas que encontraron paz, restauración y propósito a través de la fe inquebrantable.
             </p>
           </motion.div>
 
