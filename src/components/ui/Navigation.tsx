@@ -1,8 +1,6 @@
-
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { Menu, X, Flame } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -31,22 +29,22 @@ export const Navigation: React.FC = () => {
   return (
     <nav className={cn(
       "fixed top-0 left-0 w-full z-50 transition-all duration-700",
-      isScrolled ? "py-4 bg-background/90 backdrop-blur-2xl border-b border-white/5" : "py-8 bg-transparent"
+      isScrolled ? "py-4 bg-background/90 backdrop-blur-2xl border-b border-white/5" : "py-6 md:py-8 bg-transparent"
     )}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-4 group cursor-pointer"
+          className="flex items-center gap-3 md:gap-4 group cursor-pointer"
         >
-          <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary transition-all duration-500 group-hover:scale-110">
-            <Flame className="h-5 w-5 fill-primary" />
+          <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary transition-all duration-500 group-hover:scale-110">
+            <Flame className="h-4 w-4 md:h-5 md:w-5 fill-primary" />
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-xl md:text-2xl font-headline font-light tracking-widest text-[#F5F5F5] uppercase">
+          <div className="flex items-baseline gap-1 md:gap-2">
+            <span className="text-lg md:text-2xl font-headline font-light tracking-widest text-[#F5F5F5] uppercase">
               Fortaleza
             </span>
-            <span className="text-xl md:text-2xl font-headline italic tracking-tighter text-primary">
+            <span className="text-lg md:text-2xl font-headline italic tracking-tighter text-primary">
               del Alma
             </span>
           </div>
@@ -74,8 +72,8 @@ export const Navigation: React.FC = () => {
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden text-primary p-2" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+        <button className="md:hidden text-primary p-1" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
@@ -83,22 +81,28 @@ export const Navigation: React.FC = () => {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="absolute top-full left-0 w-full bg-background/95 backdrop-blur-3xl border-b border-white/5 overflow-hidden md:hidden"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 top-[68px] w-full bg-background/98 backdrop-blur-3xl md:hidden overflow-y-auto"
           >
-            <div className="flex flex-col gap-8 p-12 text-center">
-              {navLinks.map((link) => (
-                <a 
+            <div className="flex flex-col gap-8 p-10 pt-16 text-center">
+              {navLinks.map((link, i) => (
+                <motion.a 
                   key={link.name} 
                   href={link.href} 
-                  className="text-2xl font-headline italic text-white hover:text-primary transition-colors"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: i * 0.05 }}
+                  className="text-3xl font-headline italic text-white hover:text-primary transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
-                </a>
+                </motion.a>
               ))}
+              <div className="pt-12 border-t border-white/5 flex justify-center gap-8">
+                <Flame className="h-6 w-6 text-primary/40" />
+              </div>
             </div>
           </motion.div>
         )}
