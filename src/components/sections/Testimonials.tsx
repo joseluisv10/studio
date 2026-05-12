@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -11,21 +10,21 @@ const STORIES = [
   {
     name: "María Elena R.",
     role: "Miembro de la Comunidad",
-    content: "Perdí mi trabajo y caí en una depresión profunda. Las oraciones de Fortaleza del Alma fueron mi ancla. Hoy tengo un nuevo empleo y una fe más fuerte que nunca.",
+    content: "Las oraciones de Fortaleza del Alma fueron mi ancla en tiempos difíciles. Hoy tengo una fe más fuerte que nunca y una paz que antes no conocía.",
     avatarId: "portrait-elena",
     hint: "woman portrait"
   },
   {
     name: "Carlos M.",
-    role: "Seguidor desde 2024",
-    content: "La ansiedad me paralizaba. No podía salir de mi casa. A través de las reflexiones diarias y las oraciones, encontré una paz que no entiendo pero que siento profundamente.",
+    role: "Testimonio de Paz",
+    content: "La ansiedad me paralizaba. A través de las reflexiones diarias, encontré una paz que sobrepasa todo entendimiento. Mi vida ha sido restaurada.",
     avatarId: "portrait-marcos",
     hint: "young man"
   },
   {
     name: "Claudia S.",
     role: "Restaurada por Su Gracia",
-    content: "Después de años de distanciamiento familiar, la palabra diaria me dio el valor para perdonar. Mi familia ha sido restaurada y mi corazón por fin descansa.",
+    content: "La palabra diaria me dio el valor para perdonar y sanar heridas familiares. Mi corazón por fin descansa en Su propósito perfecto.",
     avatarId: "portrait-claudia",
     hint: "woman face"
   }
@@ -33,7 +32,7 @@ const STORIES = [
 
 export const Testimonials: React.FC = () => {
   return (
-    <section className="py-48 bg-[#080808] relative overflow-hidden">
+    <section className="py-24 md:py-48 bg-[#080808] relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-7xl mx-auto">
           <motion.div 
@@ -41,21 +40,21 @@ export const Testimonials: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.5 }}
             viewport={{ once: true }}
-            className="text-center mb-32 space-y-6"
+            className="text-center mb-16 md:mb-32 space-y-6"
           >
             <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] uppercase tracking-[0.2em] font-bold mx-auto mb-4">
               <Star className="h-3 w-3 fill-primary" />
-              <span>Historias de Esperanza</span>
+              <span>Testimonios de Transformación</span>
             </div>
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-headline text-white leading-tight">
-              Vidas que Han Sido <span className="text-primary italic">Tocadas</span>
+            <h2 className="text-4xl md:text-8xl font-headline text-white leading-tight">
+              Vidas Tocadas por <span className="text-primary italic text-glow">Su Gracia</span>
             </h2>
             <p className="text-lg md:text-xl text-foreground/40 max-w-3xl mx-auto font-light leading-relaxed">
               Historias reales de personas que encontraron paz, restauración y propósito a través de la fe inquebrantable.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 max-w-6xl mx-auto">
             {STORIES.map((t, i) => {
               const imgData = PlaceHolderImages.find(img => img.id === t.avatarId);
               return (
@@ -67,7 +66,6 @@ export const Testimonials: React.FC = () => {
                   viewport={{ once: true }}
                   className="flex flex-col md:flex-row gap-8 bg-[#0D0D0D] border border-white/5 p-8 md:p-10 rounded-[2rem] group hover:border-primary/10 transition-all duration-700 shadow-2xl relative overflow-hidden"
                 >
-                  {/* Portrait Column */}
                   <div className="relative shrink-0 w-full md:w-48 lg:w-56">
                     <div className="aspect-square md:aspect-[4/5] rounded-2xl overflow-hidden border border-white/5 shadow-inner relative">
                       <Image 
@@ -81,7 +79,6 @@ export const Testimonials: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Content Column */}
                   <div className="flex flex-col justify-between pt-2">
                     <div className="space-y-6">
                       <Quote className="h-8 w-8 text-primary/40 fill-primary/10" />
@@ -96,7 +93,6 @@ export const Testimonials: React.FC = () => {
                     </div>
                   </div>
                   
-                  {/* Subtle Background Glow */}
                   <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-primary/5 blur-[100px] rounded-full group-hover:bg-primary/10 transition-colors pointer-events-none" />
                 </motion.div>
               );
@@ -107,10 +103,10 @@ export const Testimonials: React.FC = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
-            className="mt-40 text-center"
+            className="mt-24 md:mt-40 text-center"
           >
             <div className="h-px w-24 bg-primary/10 mx-auto mb-10" />
-            <p className="text-[9px] text-foreground/20 uppercase tracking-[0.5em] font-medium max-w-md mx-auto leading-loose">
+            <p className="text-[9px] text-foreground/20 uppercase tracking-[0.4em] md:tracking-[0.5em] font-medium max-w-md mx-auto leading-loose">
               Cada rostro es un testimonio viviente de que la fe puede restaurar lo que el mundo ha roto.
             </p>
           </motion.div>
