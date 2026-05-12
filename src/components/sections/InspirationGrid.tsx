@@ -140,7 +140,7 @@ export const InspirationGrid: React.FC = () => {
             variant="outline"
             className="h-16 md:h-20 px-10 md:px-14 rounded-full border-white/10 bg-white/5 hover:bg-primary/20 hover:text-primary transition-all duration-700 group"
           >
-            <a href="#" onClick={(e) => e.preventDefault()}>
+            <a href="https://www.pinterest.com/fortalezadelalmaoficial/" target="_blank" rel="noopener noreferrer">
               <PinterestIcon className="mr-3 h-5 w-5" />
               <span className="text-sm md:text-lg font-bold tracking-[0.3em] uppercase">Explorar en Pinterest</span>
               <ArrowUpRight className="ml-3 h-4 w-4 opacity-40 group-hover:opacity-100 transition-opacity" />

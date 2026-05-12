@@ -60,7 +60,7 @@ export default function Home() {
             <PropheticHub />
           </section>
 
-          <section id="unirse" aria-label="Suscripción a Fortaleza Diaria">
+          <section id="unirse" aria-label="Suscripción a Fortaleza del Alma">
             <FortalezaDiaria />
           </section>
         </div>
@@ -90,7 +90,7 @@ export default function Home() {
                       <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
                     </svg>
                   </a>
-                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="Pinterest próximamente">
+                  <a href="https://www.pinterest.com/fortalezadelalmaoficial/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="Pinterest oficial">
                     <PinterestIcon className="h-6 w-6" />
                   </a>
                   <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="YouTube próximamente">

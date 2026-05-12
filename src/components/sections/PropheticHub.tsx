@@ -1,9 +1,9 @@
-
 "use client";
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Youtube, MessageCircle, Instagram, Facebook, Users } from 'lucide-react';
+import { Youtube, MessageCircle, Instagram, Users } from 'lucide-react';
+import { PinterestIcon } from '@/components/ui/icons/PinterestIcon';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
@@ -15,11 +15,14 @@ export const PropheticHub: React.FC = () => {
   const { ref, isVisible } = useReveal();
 
   const handleComingSoon = (e: React.MouseEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Próximamente",
-      description: "Estamos preparando este espacio sagrado para ti. Muy pronto estará disponible.",
-    });
+    const href = (e.currentTarget as HTMLAnchorElement).getAttribute('href');
+    if (href === '#' || !href) {
+      e.preventDefault();
+      toast({
+        title: "Próximamente",
+        description: "Estamos preparando este espacio sagrado para ti. Muy pronto estará disponible.",
+      });
+    }
   };
 
   const communityLinks = [
@@ -27,29 +30,29 @@ export const PropheticHub: React.FC = () => {
       icon: <Youtube className="h-5 w-5 md:h-6 md:w-6" />, 
       title: "Canal próximamente", 
       subtitle: "YOUTUBE",
-      href: "#" 
+      href: "#",
+      isReady: false
     },
     { 
       icon: <MessageCircle className="h-5 w-5 md:h-6 md:w-6" />, 
       title: "Comunidad próximamente", 
       subtitle: "WHATSAPP",
-      href: "#" 
+      href: "#",
+      isReady: false
     },
     { 
       icon: <Instagram className="h-5 w-5 md:h-6 md:w-6" />, 
       title: "Instagram próximamente", 
       subtitle: "INSTAGRAM",
-      href: "#" 
+      href: "#",
+      isReady: false
     },
     { 
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true">
-          <path d="M12 2c-5.52 0-10 4.48-10 10 0 4.25 2.65 7.87 6.4 9.32.1-.8.2-2.03.41-2.9.2-.81 1.25-5.32 1.25-5.32s-.32-.63-.32-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.58 2.25-.87 3.5-.25 1.05.52 1.9 1.55 1.9 1.87 0 3.3-1.97 3.3-4.81 0-2.51-1.81-4.27-4.38-4.27-2.99 0-4.74 2.24-4.74 4.56 0 .9.35 1.87.78 2.39.09.1.1.18.07.28l-.3 1.22c-.05.2-.16.24-.37.14-1.39-.65-2.25-2.68-2.25-4.31 0-3.5 2.55-6.72 7.34-6.72 3.85 0 6.84 2.75 6.84 6.41 0 3.83-2.41 6.91-5.76 6.91-1.13 0-2.19-.58-2.55-1.28l-.7 2.64c-.25.97-.93 2.18-1.39 2.92A10 10 0 1 0 12 2z" />
-        </svg>
-      ), 
-      title: "Tableros próximamente", 
+      icon: <PinterestIcon className="h-5 w-5 md:h-6 md:w-6" />, 
+      title: "Tableros de Fe", 
       subtitle: "PINTEREST",
-      href: "#" 
+      href: "https://www.pinterest.com/fortalezadelalmaoficial/",
+      isReady: true
     },
   ];
 
@@ -80,10 +83,10 @@ export const PropheticHub: React.FC = () => {
                   key={i} 
                   asChild
                   variant="outline" 
-                  onClick={handleComingSoon}
+                  onClick={!item.isReady ? handleComingSoon : undefined}
                   className="h-16 md:h-24 justify-start gap-4 md:gap-6 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-2xl group transition-all duration-500 hover:bg-white/[0.04] hover:shadow-[0_0_20px_rgba(212,175,55,0.1)] cursor-pointer"
                 >
-                  <a href={item.href}>
+                  <a href={item.href} target={item.isReady ? "_blank" : undefined} rel={item.isReady ? "noopener noreferrer" : undefined}>
                     <div className="p-2.5 md:p-4 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform shrink-0">
                       {item.icon}
                     </div>
