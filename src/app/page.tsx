@@ -10,17 +10,21 @@ import { Heart, Instagram, Facebook, Youtube, Flame, Sparkles } from 'lucide-rea
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen">
+    <main className="relative min-h-screen scroll-smooth">
       <Navigation />
       <CinematicBackground />
       
       <div className="relative z-10">
-        <Hero />
+        <section id="inicio">
+          <Hero />
+        </section>
         
         <div className="space-y-0">
-          <PrayerCards />
+          <section id="oraciones">
+            <PrayerCards />
+          </section>
           
-          <div className="py-24 md:py-32 bg-gradient-to-b from-background to-secondary/30 relative">
+          <section id="versiculos" className="py-24 md:py-32 bg-gradient-to-b from-background to-secondary/30 relative">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(212,175,55,0.05)_0%,_transparent_70%)] pointer-events-none" />
             <div className="container mx-auto px-6 text-center relative z-10">
               <div className="max-w-4xl mx-auto space-y-8 md:space-y-10">
@@ -35,12 +39,23 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          <Reflectify />
-          <Testimonials />
-          <PropheticHub />
-          <FortalezaDiaria />
+          <section id="reflexiones">
+            <Reflectify />
+          </section>
+
+          <section id="esperanza">
+            <Testimonials />
+          </section>
+
+          <section id="mision">
+            <PropheticHub />
+          </section>
+
+          <section id="unirse">
+            <FortalezaDiaria />
+          </section>
         </div>
 
         <footer className="bg-secondary/50 pt-24 md:pt-32 pb-12 border-t border-white/5">
@@ -60,13 +75,13 @@ export default function Home() {
                   Un refugio cinematográfico dedicado a elevar el espíritu humano a través de la verdad eterna y el diseño que honra la Divinidad. 
                 </p>
                 <div className="flex gap-4 md:gap-6">
-                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
                     <Instagram className="h-6 w-6" />
                   </a>
-                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
                     <Youtube className="h-6 w-6" />
                   </a>
-                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
                     <Facebook className="h-6 w-6" />
                   </a>
                 </div>
@@ -75,9 +90,9 @@ export default function Home() {
               <div className="space-y-6 md:space-y-8">
                 <h4 className="text-primary font-bold uppercase tracking-[0.3em] text-xs">Explora</h4>
                 <ul className="space-y-4 md:space-y-6 text-foreground/40 text-sm font-light">
-                  <li><a href="#" className="hover:text-primary transition-colors">Archivo de Oración</a></li>
-                  <li><a href="#" className="hover:text-primary transition-colors">Reflexiones Diarias</a></li>
-                  <li><a href="#" className="hover:text-primary transition-colors">Comunidad de Fe</a></li>
+                  <li><a href="#oraciones" className="hover:text-primary transition-colors">Archivo de Oración</a></li>
+                  <li><a href="#reflexiones" className="hover:text-primary transition-colors">Reflexiones Diarias</a></li>
+                  <li><a href="#mision" className="hover:text-primary transition-colors">Comunidad de Fe</a></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Podcast Espiritual</a></li>
                 </ul>
               </div>
@@ -88,7 +103,7 @@ export default function Home() {
                   <li><a href="#" className="hover:text-primary transition-colors">Unirse al Equipo</a></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Privacidad Sagrada</a></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Términos de Luz</a></li>
-                  <li><a href="#" className="hover:text-primary transition-colors">Escríbenos</a></li>
+                  <li><a href="#unirse" className="hover:text-primary transition-colors">Escríbenos</a></li>
                 </ul>
               </div>
             </div>

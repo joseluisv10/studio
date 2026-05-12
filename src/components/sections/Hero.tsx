@@ -20,6 +20,20 @@ export const Hero: React.FC = () => {
   const textY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
+  const scrollToContent = () => {
+    const element = document.getElementById('oraciones');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const scrollToJoin = () => {
+    const element = document.getElementById('unirse');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section ref={containerRef} className="relative h-[100svh] w-full flex items-center justify-center overflow-hidden">
       {/* Immersive Fullscreen Background Layers */}
@@ -110,11 +124,22 @@ export const Hero: React.FC = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-6 md:gap-10 pt-4">
-                <Button size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground h-16 md:h-22 px-12 md:px-16 rounded-full text-lg md:text-2xl font-bold cinematic-glow transition-all hover:scale-105 active:scale-95">
+                <Button 
+                  onClick={scrollToJoin}
+                  size="lg" 
+                  className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground h-16 md:h-22 px-12 md:px-16 rounded-full text-lg md:text-2xl font-bold cinematic-glow transition-all hover:scale-105 active:scale-95"
+                >
                   <Flame className="mr-3 h-6 w-6 fill-primary-foreground" /> Iniciar Viaje
                 </Button>
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 hover:bg-white/10 backdrop-blur-md text-white/90 h-16 md:h-22 px-12 md:px-16 rounded-full text-lg md:text-2xl font-medium transition-all hover:scale-105 active:scale-95">
-                  <Youtube className="mr-3 h-6 w-6" /> Ver Prédicas
+                <Button 
+                  asChild
+                  size="lg" 
+                  variant="outline" 
+                  className="w-full sm:w-auto border-white/10 hover:bg-white/10 backdrop-blur-md text-white/90 h-16 md:h-22 px-12 md:px-16 rounded-full text-lg md:text-2xl font-medium transition-all hover:scale-105 active:scale-95"
+                >
+                  <a href="https://youtube.com/@fortalezadelalma" target="_blank" rel="noopener noreferrer">
+                    <Youtube className="mr-3 h-6 w-6" /> Ver Prédicas
+                  </a>
                 </Button>
               </div>
             </motion.div>
@@ -127,7 +152,8 @@ export const Hero: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.4 }}
         transition={{ delay: 3.5, duration: 1.5 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer"
+        onClick={scrollToContent}
       >
         <motion.div
           animate={{ y: [0, 15, 0] }}
