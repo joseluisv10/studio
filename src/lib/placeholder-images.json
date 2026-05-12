@@ -29,6 +29,42 @@
       "description": "Celestial spiritual gathering with people in prayer, volumetric god rays, heavenly warm light, cinematic divine atmosphere",
       "imageUrl": "https://picsum.photos/seed/celestial-spiritual-1/1200/1600",
       "imageHint": "heavenly light"
+    },
+    {
+      "id": "inspiration-1",
+      "description": "Spiritual misty mountains at dawn",
+      "imageUrl": "https://picsum.photos/seed/misty-mountains/800/1200",
+      "imageHint": "misty mountains"
+    },
+    {
+      "id": "inspiration-2",
+      "description": "Ancient bible with golden light",
+      "imageUrl": "https://picsum.photos/seed/golden-bible/800/800",
+      "imageHint": "ancient bible"
+    },
+    {
+      "id": "inspiration-3",
+      "description": "Peaceful ocean sunset with golden reflection",
+      "imageUrl": "https://picsum.photos/seed/ocean-hope/800/1000",
+      "imageHint": "ocean sunset"
+    },
+    {
+      "id": "inspiration-4",
+      "description": "Solitary candle in dark spiritual room",
+      "imageUrl": "https://picsum.photos/seed/candle-light/800/1200",
+      "imageHint": "candle light"
+    },
+    {
+      "id": "inspiration-5",
+      "description": "Majestic church architecture detail",
+      "imageUrl": "https://picsum.photos/seed/church-strength/800/800",
+      "imageHint": "church detail"
+    },
+    {
+      "id": "inspiration-6",
+      "description": "Reaching hand towards heavenly light",
+      "imageUrl": "https://picsum.photos/seed/divine-connection/800/1000",
+      "imageHint": "reaching hand"
     }
   ]
 }

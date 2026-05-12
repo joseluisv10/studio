@@ -1,13 +1,14 @@
-
 import { Hero } from '@/components/sections/Hero';
 import { Reflectify } from '@/components/sections/Reflectify';
 import { PrayerCards } from '@/components/sections/PrayerCards';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { PropheticHub } from '@/components/sections/PropheticHub';
+import { InspirationGrid } from '@/components/sections/InspirationGrid';
 import { FortalezaDiaria } from '@/components/sections/FortalezaDiaria';
 import { CinematicBackground } from '@/components/ui/CinematicBackground';
 import { Navigation } from '@/components/ui/Navigation';
-import { Heart, Instagram, Facebook, Youtube, Flame, Sparkles } from 'lucide-react';
+import { Heart, Flame, Sparkles, Youtube, Facebook, Instagram } from 'lucide-react';
+import { PinterestIcon } from '@/components/ui/icons/PinterestIcon';
 
 export default function Home() {
   return (
@@ -45,6 +46,10 @@ export default function Home() {
 
           <section id="reflexiones" aria-label="Generador de Reflexiones Espirituales">
             <Reflectify />
+          </section>
+
+          <section id="inspiracion" aria-label="Inspiración Visual para el Alma">
+            <InspirationGrid />
           </section>
 
           <section id="esperanza" aria-label="Testimonios de Transformación">
@@ -86,9 +91,7 @@ export default function Home() {
                     </svg>
                   </a>
                   <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="Pinterest próximamente">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
-                      <path d="M12 2c-5.52 0-10 4.48-10 10 0 4.25 2.65 7.87 6.4 9.32.1-.8.2-2.03.41-2.9.2-.81 1.25-5.32 1.25-5.32s-.32-.63-.32-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.58 2.25-.87 3.5-.25 1.05.52 1.9 1.55 1.9 1.87 0 3.3-1.97 3.3-4.81 0-2.51-1.81-4.27-4.38-4.27-2.99 0-4.74 2.24-4.74 4.56 0 .9.35 1.87.78 2.39.09.1.1.18.07.28l-.3 1.22c-.05.2-.16.24-.37.14-1.39-.65-2.25-2.68-2.25-4.31 0-3.5 2.55-6.72 7.34-6.72 3.85 0 6.84 2.75 6.84 6.41 0 3.83-2.41 6.91-5.76 6.91-1.13 0-2.19-.58-2.55-1.28l-.7 2.64c-.25.97-.93 2.18-1.39 2.92A10 10 0 1 0 12 2z" />
-                    </svg>
+                    <PinterestIcon className="h-6 w-6" />
                   </a>
                   <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="YouTube próximamente">
                     <Youtube className="h-6 w-6" />
@@ -104,8 +107,8 @@ export default function Home() {
                 <ul className="space-y-4 md:space-y-6 text-foreground/40 text-sm font-light">
                   <li><a href="#oraciones" className="hover:text-primary transition-colors">Archivo de Oración</a></li>
                   <li><a href="#reflexiones" className="hover:text-primary transition-colors">Reflexiones Diarias</a></li>
+                  <li><a href="#inspiracion" className="hover:text-primary transition-colors">Inspiración Visual</a></li>
                   <li><a href="#mision" className="hover:text-primary transition-colors">Comunidad de Fe</a></li>
-                  <li><a href="#" className="hover:text-primary transition-colors">Podcast Espiritual</a></li>
                 </ul>
               </nav>
 
