@@ -75,18 +75,18 @@ export default function Home() {
                   Un refugio cinematográfico dedicado a elevar el espíritu humano a través de la verdad eterna y el diseño que honra la Divinidad. 
                 </p>
                 <div className="flex gap-4 md:gap-6">
-                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" title="Instagram próximamente">
                     <Instagram className="h-6 w-6" />
                   </a>
-                  <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" title="TikTok próximamente">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
                       <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
                     </svg>
                   </a>
-                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" title="YouTube próximamente">
                     <Youtube className="h-6 w-6" />
                   </a>
-                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" title="Facebook próximamente">
                     <Facebook className="h-6 w-6" />
                   </a>
                 </div>

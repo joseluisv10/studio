@@ -2,40 +2,49 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Youtube, MessageCircle, Instagram, Heart, Users } from 'lucide-react';
+import { Youtube, MessageCircle, Instagram, Facebook, Users, Heart } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from 'framer-motion';
 import { useReveal } from '@/hooks/use-reveal';
+import { toast } from '@/hooks/use-toast';
 
 export const PropheticHub: React.FC = () => {
   const hubImg = PlaceHolderImages.find(img => img.id === 'community-gathering');
   const { ref, isVisible } = useReveal();
 
+  const handleComingSoon = (e: React.MouseEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Próximamente",
+      description: "Estamos preparando este espacio sagrado para ti. Muy pronto estará disponible.",
+    });
+  };
+
   const communityLinks = [
     { 
       icon: <Youtube className="h-5 w-5 md:h-6 md:w-6" />, 
-      title: "Palabra Viva", 
-      subtitle: "Santuario YouTube",
-      href: "https://youtube.com/@fortalezadelalma" 
+      title: "Canal próximamente", 
+      subtitle: "YOUTUBE",
+      href: "#" 
     },
     { 
       icon: <MessageCircle className="h-5 w-5 md:h-6 md:w-6" />, 
-      title: "Apoyo Fraterno", 
-      subtitle: "Grupo de Oración",
-      href: "https://wa.me/fortaleza" 
+      title: "Comunidad próximamente", 
+      subtitle: "WHATSAPP",
+      href: "#" 
     },
     { 
       icon: <Instagram className="h-5 w-5 md:h-6 md:w-6" />, 
-      title: "Luz Cotidiana", 
-      subtitle: "Instagram de Fe",
-      href: "https://instagram.com/fortalezadelalma" 
+      title: "Instagram próximamente", 
+      subtitle: "INSTAGRAM",
+      href: "#" 
     },
     { 
-      icon: <Heart className="h-5 w-5 md:h-6 md:w-6" />, 
-      title: "Sembrar Fe", 
-      subtitle: "Sostén la Misión",
-      href: "#unirse" 
+      icon: <Facebook className="h-5 w-5 md:h-6 md:w-6" />, 
+      title: "Facebook próximamente", 
+      subtitle: "FACEBOOK",
+      href: "#" 
     },
   ];
 
@@ -66,9 +75,10 @@ export const PropheticHub: React.FC = () => {
                   key={i} 
                   asChild
                   variant="outline" 
-                  className="h-16 md:h-24 justify-start gap-4 md:gap-6 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-2xl group transition-all duration-500 hover:bg-white/[0.04] hover:shadow-[0_0_20px_rgba(212,175,55,0.1)]"
+                  onClick={handleComingSoon}
+                  className="h-16 md:h-24 justify-start gap-4 md:gap-6 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-2xl group transition-all duration-500 hover:bg-white/[0.04] hover:shadow-[0_0_20px_rgba(212,175,55,0.1)] cursor-pointer"
                 >
-                  <a href={item.href} target={item.href.startsWith('http') ? "_blank" : "_self"} rel="noopener noreferrer">
+                  <a href={item.href}>
                     <div className="p-2.5 md:p-4 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform shrink-0">
                       {item.icon}
                     </div>
@@ -98,7 +108,6 @@ export const PropheticHub: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90" />
               
-              {/* Dark Luxury Verse Card Overlay */}
               <div className="absolute bottom-4 md:bottom-10 left-4 md:left-6 right-4 md:right-6 p-6 md:p-10 bg-[#0a0a0a]/80 backdrop-blur-3xl border border-white/10 rounded-[1.5rem] md:rounded-[3rem] shadow-[0_40px_80px_rgba(0,0,0,0.9)] cinematic-glow">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 md:w-16 h-10 md:h-16 bg-primary/20 blur-2xl rounded-full" />
                 <p className="text-base md:text-3xl italic font-headline mb-4 md:mb-8 text-white/90 leading-relaxed text-center">
