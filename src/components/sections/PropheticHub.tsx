@@ -86,12 +86,14 @@ export const PropheticHub: React.FC = () => {
                 alt="Encuentro Espiritual" 
                 fill 
                 className="object-cover scale-110"
-                data-ai-hint="divine light prayer silhouette"
+                data-ai-hint="spiritual gathering divine light silhouettes"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
-              <div className="absolute bottom-12 left-12 right-12 p-10 glass-card rounded-[2rem] border-white/10 backdrop-blur-3xl">
-                <p className="text-xl italic font-headline mb-6 text-white/90">"Donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos."</p>
-                <div className="h-px w-12 bg-primary/40 mb-4" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
+              
+              {/* Refined Dark Cinematic Glass Overlay */}
+              <div className="absolute bottom-12 left-12 right-12 p-10 bg-black/40 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                <p className="text-xl md:text-2xl italic font-headline mb-6 text-white/90 leading-relaxed">"Donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos."</p>
+                <div className="h-px w-16 bg-primary/40 mb-4" />
                 <div className="text-[10px] uppercase tracking-[0.5em] text-primary font-black">Mateo 18:20</div>
               </div>
             </div>

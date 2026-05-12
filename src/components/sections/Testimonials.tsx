@@ -11,38 +11,43 @@ import {
 } from "@/components/ui/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Quote, Sparkles } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 const STORIES = [
   {
     name: "Elena Rodriguez",
     role: "Restauración Emocional",
     content: "Llegué a este refugio con el corazón fragmentado por la ansiedad crónica. Aquí encontré más que palabras; encontré una paz que sobrepasa todo entendimiento. Mi vida ha sido reconstruida desde los cimientos de Su amor.",
-    avatar: "https://picsum.photos/seed/face-99/400/400"
+    avatar: "https://picsum.photos/seed/face-99/400/400",
+    hint: "cinematic portrait woman peaceful"
   },
   {
     name: "Marcos Valenzuela",
     role: "Líder de Familia",
     content: "Como padre, sentía que estaba perdiendo el rumbo y la conexión con mis hijos. Fortaleza del Alma me devolvió la visión espiritual para guiar a los míos con gracia. El diseño y la profundidad de cada palabra son un bálsamo necesario.",
-    avatar: "https://picsum.photos/seed/face-88/400/400"
+    avatar: "https://picsum.photos/seed/face-88/400/400",
+    hint: "cinematic portrait man father"
   },
   {
     name: "Claudia Soto",
     role: "Sanidad de Fe",
     content: "Después de años de sequía espiritual, estas reflexiones fueron la lluvia que mi desierto necesitaba. He sanado heridas profundas que cargué por décadas en silencio. Finalmente, después de tanto tiempo, me siento en casa.",
-    avatar: "https://picsum.photos/seed/face-77/400/400"
+    avatar: "https://picsum.photos/seed/face-77/400/400",
+    hint: "cinematic portrait elder woman wise"
   },
   {
-    name: "Javier M.",
+    name: "Javier Mendoza",
     role: "Renovación Mental",
     content: "La presión del mundo laboral me estaba consumiendo vivo. Encontrar un espacio que une la excelencia visual con la verdad bíblica innegociable cambió mi perspectiva por completo. Ahora camino con fortaleza, no con miedo.",
-    avatar: "https://picsum.photos/seed/face-66/400/400"
+    avatar: "https://picsum.photos/seed/face-66/400/400",
+    hint: "cinematic portrait professional man peace"
   },
   {
     name: "Lucía Paredes",
     role: "Esperanza Recobrada",
     content: "Perdí la esperanza tras una pérdida profunda que nubló mi juicio. Este santuario digital me recordó que Dios está en los detalles más pequeños y que mi historia aún no termina. Cada amanecer es una promesa cumplida.",
-    avatar: "https://picsum.photos/seed/face-55/400/400"
+    avatar: "https://picsum.photos/seed/face-55/400/400",
+    hint: "cinematic portrait young woman hope"
   }
 ];
 
@@ -92,8 +97,8 @@ export const Testimonials: React.FC = () => {
                     <div className="flex flex-col items-center gap-8 relative z-10">
                       <div className="relative group">
                         <div className="absolute inset-0 bg-primary/40 blur-2xl rounded-full opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
-                        <Avatar className="h-32 w-32 border-2 border-primary/20 relative scale-100 group-hover:scale-110 transition-transform duration-700">
-                          <AvatarImage src={t.avatar} className="object-cover" />
+                        <Avatar className="h-32 w-32 border-2 border-primary/20 relative scale-100 group-hover:scale-110 transition-transform duration-700 shadow-2xl">
+                          <AvatarImage src={t.avatar} className="object-cover" data-ai-hint={t.hint} />
                           <AvatarFallback className="bg-secondary text-primary font-headline text-2xl">{t.name[0]}</AvatarFallback>
                         </Avatar>
                       </div>
