@@ -81,10 +81,10 @@ export const Hero: React.FC = () => {
         ))}
       </div>
 
-      {/* Premium Editorial Layout */}
+      {/* Premium Editorial Layout - Enhanced spacing for hierarchy */}
       <motion.div 
         style={{ y: textY, opacity: textOpacity }}
-        className="relative z-10 container mx-auto px-6 pt-40 md:pt-64"
+        className="relative z-10 container mx-auto px-6 pt-52 md:pt-80"
       >
         <div className="max-w-6xl mx-auto flex flex-col items-center md:items-start text-center md:text-left gap-12 md:gap-24">
           <div className="space-y-6">
