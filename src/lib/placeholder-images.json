@@ -8,33 +8,27 @@
     },
     {
       "id": "portrait-elena",
-      "description": "Cinematic portrait of a woman showing peace and restoration",
-      "imageUrl": "https://picsum.photos/seed/portrait-99/600/600",
-      "imageHint": "cinematic woman portrait side warm lighting"
+      "description": "Cinematic close-up portrait of a woman showing deep spiritual peace",
+      "imageUrl": "https://picsum.photos/seed/portrait-face-1/800/800",
+      "imageHint": "cinematic woman portrait close-up warm lighting shadows"
     },
     {
       "id": "portrait-marcos",
-      "description": "Cinematic portrait of a man with a look of hope",
-      "imageUrl": "https://picsum.photos/seed/portrait-88/600/600",
-      "imageHint": "cinematic man portrait warm shadows"
+      "description": "Cinematic close-up portrait of a young man with a look of restored hope",
+      "imageUrl": "https://picsum.photos/seed/portrait-face-2/800/800",
+      "imageHint": "cinematic man portrait close-up warm shadows emotional"
     },
     {
       "id": "portrait-claudia",
-      "description": "Cinematic portrait of an elder woman with wisdom",
-      "imageUrl": "https://picsum.photos/seed/portrait-77/600/600",
-      "imageHint": "cinematic elder woman peaceful expression"
+      "description": "Cinematic close-up portrait of an elderly woman with wisdom and tranquility",
+      "imageUrl": "https://picsum.photos/seed/portrait-face-3/800/800",
+      "imageHint": "cinematic elder woman face peaceful warm glow"
     },
     {
-      "id": "community-faith",
-      "description": "Emotional spiritual gathering with warm divine lighting",
-      "imageUrl": "https://picsum.photos/seed/gathering-55/1200/1600",
-      "imageHint": "spiritual gathering warm cinematic lighting"
-    },
-    {
-      "id": "reflection-water",
-      "description": "Calm water reflecting golden sunset",
-      "imageUrl": "https://picsum.photos/seed/spirit-5/1920/1080",
-      "imageHint": "reflection water sunset"
+      "id": "community-gathering",
+      "description": "Emotional spiritual gathering with people praying in warm divine light",
+      "imageUrl": "https://picsum.photos/seed/faith-gathering-99/1200/1600",
+      "imageHint": "spiritual gathering praying silhouettes warm cinematic"
     }
   ]
 }

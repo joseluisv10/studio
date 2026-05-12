@@ -73,7 +73,7 @@ export const Hero: React.FC = () => {
         style={{ y: textY, opacity: textOpacity }}
         className="relative z-10 container mx-auto px-6 pt-32"
       >
-        <div className="max-w-6xl mx-auto flex flex-col items-start gap-24">
+        <div className="max-w-6xl mx-auto flex flex-col items-start gap-32">
           <div className="space-y-6">
             <motion.h1 
               initial={{ opacity: 0, y: 60 }}
@@ -84,22 +84,22 @@ export const Hero: React.FC = () => {
               Refugio de <br />
               <span className="text-primary italic text-glow">paz infinita</span>.
             </motion.h1>
-            
-            {/* Tagline as editorial signature with significant space */}
+          </div>
+          
+          <div className="space-y-16">
+            {/* Tagline as editorial signature with significant luxury space */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 1.2, duration: 2 }}
-              className="flex items-center gap-6 mt-12"
+              className="flex items-center gap-6"
             >
-              <div className="h-px w-16 bg-primary/40" />
-              <span className="text-primary/70 text-xs md:text-sm font-bold uppercase tracking-[0.6em]">
+              <div className="h-px w-20 bg-primary/40" />
+              <span className="text-primary/70 text-xs md:text-sm font-bold uppercase tracking-[0.8em] font-headline italic">
                 Establecido en la Eternidad
               </span>
             </motion.div>
-          </div>
-          
-          <div className="space-y-12">
+
             <motion.p 
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.6 }}

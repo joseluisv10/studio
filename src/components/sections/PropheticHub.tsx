@@ -10,7 +10,7 @@ import { motion } from 'framer-motion';
 import { useReveal } from '@/hooks/use-reveal';
 
 export const PropheticHub: React.FC = () => {
-  const hubImg = PlaceHolderImages.find(img => img.id === 'community-faith');
+  const hubImg = PlaceHolderImages.find(img => img.id === 'community-gathering');
   const { ref, isVisible } = useReveal();
 
   return (
@@ -65,18 +65,21 @@ export const PropheticHub: React.FC = () => {
                 src={hubImg?.imageUrl || ''} 
                 alt="Encuentro Espiritual" 
                 fill 
-                className="object-cover grayscale-[0.3] hover:grayscale-0 transition-all duration-[3s]"
+                className="object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-[3s]"
                 data-ai-hint="spiritual gathering warm cinematic lighting silhouettes"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90" />
               
-              <div className="absolute bottom-10 left-10 right-10 p-12 bg-black/60 backdrop-blur-3xl border border-white/10 rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.8)]">
-                <p className="text-2xl md:text-3xl italic font-headline mb-8 text-white/90 leading-relaxed">
+              {/* Dark Luxury Verse Card Overlay */}
+              <div className="absolute bottom-10 left-6 right-6 p-10 bg-[#0a0a0a]/80 backdrop-blur-3xl border border-white/10 rounded-[3rem] shadow-[0_40px_80px_rgba(0,0,0,0.9)] cinematic-glow">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-primary/20 blur-2xl rounded-full" />
+                <p className="text-2xl md:text-3xl italic font-headline mb-8 text-white/90 leading-relaxed text-center">
                   "Donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos."
                 </p>
-                <div className="flex items-center gap-6">
-                  <div className="h-px w-20 bg-primary/40" />
+                <div className="flex items-center justify-center gap-6">
+                  <div className="h-px w-16 bg-primary/30" />
                   <div className="text-[10px] uppercase tracking-[0.5em] text-primary font-black">Mateo 18:20</div>
+                  <div className="h-px w-16 bg-primary/30" />
                 </div>
               </div>
             </div>
