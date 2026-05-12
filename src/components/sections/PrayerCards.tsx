@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Heart, Share2, Eye, X } from 'lucide-react';
 import { useReveal } from '@/hooks/use-reveal';
@@ -56,6 +56,7 @@ const PRAYERS = [
 
 export const PrayerCards: React.FC = () => {
   const { ref, isVisible } = useReveal();
+  const cardsRef = useRef<HTMLDivElement>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [selectedPrayer, setSelectedPrayer] = useState<typeof PRAYERS[0] | null>(null);
 
@@ -108,6 +109,10 @@ export const PrayerCards: React.FC = () => {
     }
   };
 
+  const scrollToCards = () => {
+    cardsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <section ref={ref} className="py-32 md:py-48 bg-background relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
@@ -123,12 +128,15 @@ export const PrayerCards: React.FC = () => {
               Una colección sagrada para cada latido de tu vida, diseñada para elevar tu espíritu en la intimidad.
             </p>
           </div>
-          <button className="px-14 py-4 rounded-full border border-primary/30 text-primary text-sm font-bold tracking-[0.3em] uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-700 hover:scale-105 active:scale-95">
-            Explorar Archivo
+          <button 
+            onClick={scrollToCards}
+            className="px-14 py-4 rounded-full border border-primary/30 text-primary text-sm font-bold tracking-[0.3em] uppercase hover:bg-primary hover:text-primary-foreground transition-all duration-700 hover:scale-105 active:scale-95 cinematic-glow"
+          >
+            Ver Todas las Oraciones
           </button>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 scroll-mt-32">
           {PRAYERS.map((prayer, i) => {
             const isFavorite = favorites.includes(prayer.id);
             return (
