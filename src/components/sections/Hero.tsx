@@ -68,10 +68,10 @@ export const Hero: React.FC = () => {
         ))}
       </div>
 
-      {/* Premium Editorial Layout */}
+      {/* Premium Editorial Layout with significant top padding to separate from Nav */}
       <motion.div 
         style={{ y: textY, opacity: textOpacity }}
-        className="relative z-10 container mx-auto px-6 pt-32"
+        className="relative z-10 container mx-auto px-6 pt-64 md:pt-80"
       >
         <div className="max-w-6xl mx-auto flex flex-col items-start gap-32">
           <div className="space-y-6">
