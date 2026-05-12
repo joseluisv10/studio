@@ -1,13 +1,12 @@
-
 import { Hero } from '@/components/sections/Hero';
 import { Reflectify } from '@/components/sections/Reflectify';
 import { PrayerCards } from '@/components/sections/PrayerCards';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { PropheticHub } from '@/components/sections/PropheticHub';
-import { SunderSubscription } from '@/components/sections/SunderSubscription';
+import { FortalezaDiaria } from '@/components/sections/FortalezaDiaria';
 import { CinematicBackground } from '@/components/ui/CinematicBackground';
 import { Navigation } from '@/components/ui/Navigation';
-import { Heart, Instagram, Facebook, Youtube, Flame } from 'lucide-react';
+import { Heart, Instagram, Facebook, Youtube, Flame, Sparkles } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -21,12 +20,19 @@ export default function Home() {
         <div className="space-y-0">
           <PrayerCards />
           
-          <div className="py-24 bg-gradient-to-b from-background to-secondary/30">
-            <div className="container mx-auto px-6 text-center">
-              <div className="max-w-2xl mx-auto space-y-6">
-                <Heart className="h-10 w-10 text-primary mx-auto opacity-50" />
-                <h2 className="text-3xl md:text-5xl font-headline italic text-white">"La paz os dejo, mi paz os doy; no como el mundo la da, yo os la doy."</h2>
-                <div className="text-primary font-bold tracking-[0.3em] uppercase text-sm">Juan 14:27</div>
+          <div className="py-32 bg-gradient-to-b from-background to-secondary/30 relative">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(212,175,55,0.05)_0%,_transparent_70%)] pointer-events-none" />
+            <div className="container mx-auto px-6 text-center relative z-10">
+              <div className="max-w-4xl mx-auto space-y-10">
+                <Sparkles className="h-12 w-12 text-primary mx-auto opacity-30 animate-pulse" />
+                <h2 className="text-4xl md:text-6xl lg:text-7xl font-headline italic text-white leading-tight">
+                  "La paz os dejo, mi paz os doy; no como el mundo la da, yo os la doy."
+                </h2>
+                <div className="flex items-center justify-center gap-6">
+                  <div className="h-px w-12 bg-primary/30" />
+                  <div className="text-primary font-black tracking-[0.4em] uppercase text-xs md:text-sm">Juan 14:27</div>
+                  <div className="h-px w-12 bg-primary/30" />
+                </div>
               </div>
             </div>
           </div>
@@ -34,57 +40,63 @@ export default function Home() {
           <Reflectify />
           <Testimonials />
           <PropheticHub />
-          <SunderSubscription />
+          <FortalezaDiaria />
         </div>
 
-        <footer className="bg-secondary/50 pt-24 pb-12 border-t border-white/5">
+        <footer className="bg-secondary/50 pt-32 pb-12 border-t border-white/5">
           <div className="container mx-auto px-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-              <div className="col-span-1 md:col-span-2 space-y-6">
-                <div className="flex items-center gap-2">
-                  <Flame className="h-8 w-8 text-primary" />
-                  <span className="text-2xl font-headline italic text-white">Fortaleza del Alma</span>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-20 mb-24">
+              <div className="col-span-1 md:col-span-2 space-y-8">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground">
+                    <Flame className="h-6 w-6 fill-primary-foreground" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-2xl font-headline italic text-white">Fortaleza</span>
+                    <span className="text-sm font-headline italic text-primary/60 -mt-1">del Alma</span>
+                  </div>
                 </div>
-                <p className="text-foreground/40 max-w-sm leading-relaxed">
-                  Una plataforma moderna dedicada a elevar el espíritu humano a través del diseño cinematico y la sabiduría eterna. Inspiración para una nueva generación de creyentes.
+                <p className="text-foreground/40 max-w-md leading-relaxed text-lg font-light">
+                  Un refugio cinematico dedicado a elevar el espíritu humano a través de la verdad eterna y el diseño que honra la Divinidad. 
                 </p>
-                <div className="flex gap-4">
-                  <a href="#" className="p-3 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all">
-                    <Instagram className="h-5 w-5" />
+                <div className="flex gap-6">
+                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                    <Instagram className="h-6 w-6" />
                   </a>
-                  <a href="#" className="p-3 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all">
-                    <Youtube className="h-5 w-5" />
+                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                    <Youtube className="h-6 w-6" />
                   </a>
-                  <a href="#" className="p-3 rounded-full bg-white/5 hover:bg-primary/20 hover:text-primary transition-all">
-                    <Facebook className="h-5 w-5" />
+                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110">
+                    <Facebook className="h-6 w-6" />
                   </a>
                 </div>
               </div>
               
-              <div className="space-y-6">
-                <h4 className="text-white font-bold uppercase tracking-widest text-sm">Explora</h4>
-                <ul className="space-y-4 text-foreground/40 text-sm">
-                  <li><a href="#" className="hover:text-primary transition-colors">Biblioteca de Oración</a></li>
+              <div className="space-y-8">
+                <h4 className="text-primary font-bold uppercase tracking-[0.3em] text-xs">Explora</h4>
+                <ul className="space-y-6 text-foreground/40 text-sm md:text-base font-light">
+                  <li><a href="#" className="hover:text-primary transition-colors">Archivo de Oración</a></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Reflexiones Diarias</a></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Comunidad de Fe</a></li>
                   <li><a href="#" className="hover:text-primary transition-colors">Podcast Espiritual</a></li>
                 </ul>
               </div>
 
-              <div className="space-y-6">
-                <h4 className="text-white font-bold uppercase tracking-widest text-sm">Legal</h4>
-                <ul className="space-y-4 text-foreground/40 text-sm">
-                  <li><a href="#" className="hover:text-primary transition-colors">Privacidad</a></li>
-                  <li><a href="#" className="hover:text-primary transition-colors">Términos de Uso</a></li>
-                  <li><a href="#" className="hover:text-primary transition-colors">Contacto</a></li>
+              <div className="space-y-8">
+                <h4 className="text-primary font-bold uppercase tracking-[0.3em] text-xs">Contacto</h4>
+                <ul className="space-y-6 text-foreground/40 text-sm md:text-base font-light">
+                  <li><a href="#" className="hover:text-primary transition-colors">Unirse al Equipo</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Privacidad Sagrada</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Términos de Luz</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Escríbenos</a></li>
                 </ul>
               </div>
             </div>
             
-            <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-foreground/30 uppercase tracking-[0.2em]">
-              <div>© 2024 Fortaleza del Alma. Hecho con fe.</div>
-              <div className="flex items-center gap-1">
-                Design with <Heart className="h-3 w-3 text-red-500 fill-red-500" /> in a spiritual hub
+            <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] text-foreground/20 uppercase tracking-[0.4em] font-black">
+              <div>© 2024 Fortaleza del Alma. Todos los derechos reservados bajo Su gracia.</div>
+              <div className="flex items-center gap-3">
+                Crafted with <Heart className="h-3 w-3 text-primary fill-primary" /> in the sanctuary
               </div>
             </div>
           </div>

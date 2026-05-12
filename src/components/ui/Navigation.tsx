@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -35,14 +34,19 @@ export const Navigation: React.FC = () => {
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-3 group cursor-pointer"
+          className="flex items-center gap-4 group cursor-pointer"
         >
-          <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-primary-foreground transition-all duration-500 group-hover:rotate-[15deg] group-hover:scale-110 cinematic-glow">
-            <Flame className="h-7 w-7 fill-primary-foreground" />
+          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground transition-all duration-500 group-hover:rotate-[15deg] group-hover:scale-110 cinematic-glow">
+            <Flame className="h-6 w-6 fill-primary-foreground" />
           </div>
-          <span className="text-2xl font-headline italic tracking-tighter text-white group-hover:text-primary transition-colors">
-            Fortaleza
-          </span>
+          <div className="flex flex-col md:flex-row md:items-baseline md:gap-2">
+            <span className="text-2xl font-headline font-light tracking-tight text-white/90">
+              Fortaleza
+            </span>
+            <span className="text-xl font-headline italic tracking-wide text-primary/80">
+              del Alma
+            </span>
+          </div>
         </motion.div>
 
         {/* Desktop Nav */}
