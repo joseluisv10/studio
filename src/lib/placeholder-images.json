@@ -7,22 +7,28 @@
       "imageHint": "Jesus silhouette golden light"
     },
     {
-      "id": "prayer-serenity",
-      "description": "Peaceful prayer atmosphere with soft lighting",
-      "imageUrl": "https://picsum.photos/seed/spirit-2/800/1000",
-      "imageHint": "prayer meditation peaceful"
+      "id": "portrait-elena",
+      "description": "Cinematic portrait of a woman showing peace and restoration",
+      "imageUrl": "https://picsum.photos/seed/portrait-99/600/600",
+      "imageHint": "cinematic woman portrait warm light"
     },
     {
-      "id": "scripture-study",
-      "description": "Elegant bible study scene with cinematic rays",
-      "imageUrl": "https://picsum.photos/seed/spirit-3/1200/800",
-      "imageHint": "open bible light rays"
+      "id": "portrait-marcos",
+      "description": "Cinematic portrait of a man with a look of hope",
+      "imageUrl": "https://picsum.photos/seed/portrait-88/600/600",
+      "imageHint": "cinematic man portrait warm light"
     },
     {
-      "id": "community-worship",
-      "description": "Spiritual community gathering in soft focus with heavenly light",
-      "imageUrl": "https://picsum.photos/seed/spirit-77/1200/1600",
-      "imageHint": "divine light prayer silhouette"
+      "id": "portrait-claudia",
+      "description": "Cinematic portrait of an elder woman with wisdom",
+      "imageUrl": "https://picsum.photos/seed/portrait-77/600/600",
+      "imageHint": "cinematic elder woman portrait"
+    },
+    {
+      "id": "community-faith",
+      "description": "Emotional spiritual gathering with warm divine lighting",
+      "imageUrl": "https://picsum.photos/seed/gathering-55/1200/1600",
+      "imageHint": "spiritual gathering divine light"
     },
     {
       "id": "reflection-water",

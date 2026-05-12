@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -28,7 +29,7 @@ export const Navigation: React.FC = () => {
   return (
     <nav className={cn(
       "fixed top-0 left-0 w-full z-50 transition-all duration-700",
-      isScrolled ? "py-4 bg-background/60 backdrop-blur-2xl border-b border-white/5" : "py-8 bg-transparent"
+      isScrolled ? "py-4 bg-background/80 backdrop-blur-2xl border-b border-white/5" : "py-8 bg-transparent"
     )}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         <motion.div 
@@ -40,10 +41,10 @@ export const Navigation: React.FC = () => {
             <Flame className="h-6 w-6 fill-primary-foreground" />
           </div>
           <div className="flex flex-col md:flex-row md:items-baseline md:gap-2">
-            <span className="text-2xl font-headline font-light tracking-tight text-white/90">
+            <span className="text-2xl font-headline font-light tracking-tight text-[#f5f5f5]">
               Fortaleza
             </span>
-            <span className="text-xl font-headline italic tracking-wide text-primary/80">
+            <span className="text-xl font-headline italic tracking-wide text-primary">
               del Alma
             </span>
           </div>
@@ -51,25 +52,27 @@ export const Navigation: React.FC = () => {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-14">
-          {navLinks.map((link, i) => (
-            <motion.a 
-              key={link.name} 
-              href={link.href}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 + 0.5 }}
-              className="text-[10px] font-black text-foreground/50 hover:text-primary tracking-[0.4em] uppercase transition-all hover:scale-110"
-            >
-              {link.name}
-            </motion.a>
-          ))}
+          <div className="flex items-center gap-10">
+            {navLinks.map((link, i) => (
+              <motion.a 
+                key={link.name} 
+                href={link.href}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 + 0.5 }}
+                className="text-[10px] font-black text-foreground/40 hover:text-primary tracking-[0.4em] uppercase transition-all hover:scale-110"
+              >
+                {link.name}
+              </motion.a>
+            ))}
+          </div>
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1 }}
           >
-            <Button className="bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground border border-primary/30 rounded-full px-10 h-12 text-xs font-bold tracking-widest transition-all hover:scale-105 active:scale-95">
-              REGISTRARSE
+            <Button className="bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground border border-primary/20 rounded-full px-10 h-11 text-xs font-bold tracking-widest transition-all hover:scale-105 active:scale-95">
+              UNIRSE
             </Button>
           </motion.div>
         </div>
