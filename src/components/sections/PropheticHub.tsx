@@ -34,46 +34,23 @@ export const PropheticHub: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <Button variant="outline" className="h-28 justify-start gap-8 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-3xl group transition-all duration-700 hover:bg-white/[0.04] shadow-xl">
-                <div className="p-5 rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
-                  <Youtube className="h-7 w-7" />
-                </div>
-                <div className="text-left">
-                  <div className="font-bold text-xl text-white/90">Palabra Viva</div>
-                  <div className="text-[10px] text-primary/40 uppercase tracking-widest font-black">YouTube Sanctuary</div>
-                </div>
-              </Button>
-
-              <Button variant="outline" className="h-28 justify-start gap-8 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-3xl group transition-all duration-700 hover:bg-white/[0.04] shadow-xl">
-                <div className="p-5 rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
-                  <MessageCircle className="h-7 w-7" />
-                </div>
-                <div className="text-left">
-                  <div className="font-bold text-xl text-white/90">Apoyo Fraterno</div>
-                  <div className="text-[10px] text-primary/40 uppercase tracking-widest font-black">WhatsApp Group</div>
-                </div>
-              </Button>
-
-              <Button variant="outline" className="h-28 justify-start gap-8 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-3xl group transition-all duration-700 hover:bg-white/[0.04] shadow-xl">
-                <div className="p-5 rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
-                  <Instagram className="h-7 w-7" />
-                </div>
-                <div className="text-left">
-                  <div className="font-bold text-xl text-white/90">Luz Cotidiana</div>
-                  <div className="text-[10px] text-primary/40 uppercase tracking-widest font-black">Instagram Faith</div>
-                </div>
-              </Button>
-
-              <Button variant="outline" className="h-28 justify-start gap-8 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-3xl group transition-all duration-700 hover:bg-white/[0.04] shadow-xl">
-                <div className="p-5 rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
-                  <Heart className="h-7 w-7" />
-                </div>
-                <div className="text-left">
-                  <div className="font-bold text-xl text-white/90">Pacto de Fe</div>
-                  <div className="text-[10px] text-primary/40 uppercase tracking-widest font-black">Donations</div>
-                </div>
-              </Button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {[
+                { icon: <Youtube className="h-6 w-6" />, title: "Palabra Viva", subtitle: "YouTube Sanctuary" },
+                { icon: <MessageCircle className="h-6 w-6" />, title: "Apoyo Fraterno", subtitle: "WhatsApp Group" },
+                { icon: <Instagram className="h-6 w-6" />, title: "Luz Cotidiana", subtitle: "Instagram Faith" },
+                { icon: <Heart className="h-6 w-6" />, title: "Pacto de Fe", subtitle: "Donations" },
+              ].map((item, i) => (
+                <Button key={i} variant="outline" className="h-24 justify-start gap-6 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-2xl group transition-all duration-500 hover:bg-white/[0.04]">
+                  <div className="p-4 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                    {item.icon}
+                  </div>
+                  <div className="text-left">
+                    <div className="font-bold text-lg text-white/90">{item.title}</div>
+                    <div className="text-[9px] text-primary/40 uppercase tracking-widest font-black">{item.subtitle}</div>
+                  </div>
+                </Button>
+              ))}
             </div>
           </motion.div>
 
@@ -88,12 +65,12 @@ export const PropheticHub: React.FC = () => {
                 src={hubImg?.imageUrl || ''} 
                 alt="Encuentro Espiritual" 
                 fill 
-                className="object-cover scale-110 grayscale-[0.3] hover:grayscale-0 transition-all duration-[3s]"
-                data-ai-hint="spiritual gathering divine light silhouettes"
+                className="object-cover grayscale-[0.3] hover:grayscale-0 transition-all duration-[3s]"
+                data-ai-hint="spiritual gathering warm cinematic lighting silhouettes"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90" />
               
-              <div className="absolute bottom-12 left-12 right-12 p-12 bg-black/60 backdrop-blur-3xl border border-white/10 rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.6)]">
+              <div className="absolute bottom-10 left-10 right-10 p-12 bg-black/60 backdrop-blur-3xl border border-white/10 rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.8)]">
                 <p className="text-2xl md:text-3xl italic font-headline mb-8 text-white/90 leading-relaxed">
                   "Donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos."
                 </p>

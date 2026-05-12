@@ -10,25 +10,25 @@
       "id": "portrait-elena",
       "description": "Cinematic portrait of a woman showing peace and restoration",
       "imageUrl": "https://picsum.photos/seed/portrait-99/600/600",
-      "imageHint": "cinematic woman portrait warm light"
+      "imageHint": "cinematic woman portrait side warm lighting"
     },
     {
       "id": "portrait-marcos",
       "description": "Cinematic portrait of a man with a look of hope",
       "imageUrl": "https://picsum.photos/seed/portrait-88/600/600",
-      "imageHint": "cinematic man portrait warm light"
+      "imageHint": "cinematic man portrait warm shadows"
     },
     {
       "id": "portrait-claudia",
       "description": "Cinematic portrait of an elder woman with wisdom",
       "imageUrl": "https://picsum.photos/seed/portrait-77/600/600",
-      "imageHint": "cinematic elder woman portrait"
+      "imageHint": "cinematic elder woman peaceful expression"
     },
     {
       "id": "community-faith",
       "description": "Emotional spiritual gathering with warm divine lighting",
       "imageUrl": "https://picsum.photos/seed/gathering-55/1200/1600",
-      "imageHint": "spiritual gathering divine light"
+      "imageHint": "spiritual gathering warm cinematic lighting"
     },
     {
       "id": "reflection-water",
