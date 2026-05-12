@@ -23,19 +23,37 @@ export const Hero: React.FC = () => {
   const scrollToContent = () => {
     const element = document.getElementById('oraciones');
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
     }
   };
 
   const scrollToJoin = () => {
     const element = document.getElementById('unirse');
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      const offset = 80;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
     }
   };
 
   return (
-    <section ref={containerRef} className="relative h-[100svh] w-full flex items-center justify-center overflow-hidden">
+    <section id="inicio" ref={containerRef} className="relative h-[100svh] w-full flex items-center justify-center overflow-hidden">
       {/* Immersive Fullscreen Background Layers */}
       <motion.div style={{ scale: imgScale, opacity: imgOpacity }} className="absolute inset-0 z-0">
         <Image
@@ -84,7 +102,7 @@ export const Hero: React.FC = () => {
       {/* Premium Editorial Layout - Enhanced spacing for hierarchy */}
       <motion.div 
         style={{ y: textY, opacity: textOpacity }}
-        className="relative z-10 container mx-auto px-6 pt-52 md:pt-80"
+        className="relative z-10 container mx-auto px-6 pt-64 md:pt-80"
       >
         <div className="max-w-6xl mx-auto flex flex-col items-center md:items-start text-center md:text-left gap-12 md:gap-24">
           <div className="space-y-6">

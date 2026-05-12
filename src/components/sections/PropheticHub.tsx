@@ -12,8 +12,35 @@ export const PropheticHub: React.FC = () => {
   const hubImg = PlaceHolderImages.find(img => img.id === 'community-gathering');
   const { ref, isVisible } = useReveal();
 
+  const communityLinks = [
+    { 
+      icon: <Youtube className="h-5 w-5 md:h-6 md:w-6" />, 
+      title: "Palabra Viva", 
+      subtitle: "Santuario YouTube",
+      href: "https://youtube.com/@fortalezadelalma" 
+    },
+    { 
+      icon: <MessageCircle className="h-5 w-5 md:h-6 md:w-6" />, 
+      title: "Apoyo Fraterno", 
+      subtitle: "Grupo de Oración",
+      href: "https://wa.me/fortaleza" 
+    },
+    { 
+      icon: <Instagram className="h-5 w-5 md:h-6 md:w-6" />, 
+      title: "Luz Cotidiana", 
+      subtitle: "Instagram de Fe",
+      href: "https://instagram.com/fortalezadelalma" 
+    },
+    { 
+      icon: <Heart className="h-5 w-5 md:h-6 md:w-6" />, 
+      title: "Sembrar Fe", 
+      subtitle: "Sostén la Misión",
+      href: "#unirse" 
+    },
+  ];
+
   return (
-    <section ref={ref} className="py-20 md:py-48 bg-background relative overflow-hidden">
+    <section id="mision" ref={ref} className="py-20 md:py-48 bg-background relative overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-12 md:gap-32 items-center">
           <motion.div 
@@ -34,20 +61,22 @@ export const PropheticHub: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-              {[
-                { icon: <Youtube className="h-5 w-5 md:h-6 md:w-6" />, title: "Palabra Viva", subtitle: "Santuario YouTube" },
-                { icon: <MessageCircle className="h-5 w-5 md:h-6 md:w-6" />, title: "Apoyo Fraterno", subtitle: "Grupo de Oración" },
-                { icon: <Instagram className="h-5 w-5 md:h-6 md:w-6" />, title: "Luz Cotidiana", subtitle: "Instagram de Fe" },
-                { icon: <Heart className="h-5 w-5 md:h-6 md:w-6" />, title: "Sembrar Fe", subtitle: "Donaciones" },
-              ].map((item, i) => (
-                <Button key={i} variant="outline" className="h-16 md:h-24 justify-start gap-4 md:gap-6 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-2xl group transition-all duration-500 hover:bg-white/[0.04]">
-                  <div className="p-2.5 md:p-4 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform shrink-0">
-                    {item.icon}
-                  </div>
-                  <div className="text-left overflow-hidden">
-                    <div className="font-bold text-sm md:text-lg text-white/90 truncate">{item.title}</div>
-                    <div className="text-[7px] md:text-[9px] text-primary/40 uppercase tracking-widest font-black truncate">{item.subtitle}</div>
-                  </div>
+              {communityLinks.map((item, i) => (
+                <Button 
+                  key={i} 
+                  asChild
+                  variant="outline" 
+                  className="h-16 md:h-24 justify-start gap-4 md:gap-6 border-white/5 hover:border-primary/30 bg-[#0d0d0d] rounded-2xl group transition-all duration-500 hover:bg-white/[0.04] hover:shadow-[0_0_20px_rgba(212,175,55,0.1)]"
+                >
+                  <a href={item.href} target={item.href.startsWith('http') ? "_blank" : "_self"} rel="noopener noreferrer">
+                    <div className="p-2.5 md:p-4 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform shrink-0">
+                      {item.icon}
+                    </div>
+                    <div className="text-left overflow-hidden">
+                      <div className="font-bold text-sm md:text-lg text-white/90 truncate">{item.title}</div>
+                      <div className="text-[7px] md:text-[9px] text-primary/40 uppercase tracking-widest font-black truncate">{item.subtitle}</div>
+                    </div>
+                  </a>
                 </Button>
               ))}
             </div>

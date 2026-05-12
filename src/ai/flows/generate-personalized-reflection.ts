@@ -37,7 +37,7 @@ export type GeneratePersonalizedReflectionInput = z.infer<
 
 const GeneratePersonalizedReflectionOutputSchema = z
   .string()
-  .describe('A personalized spiritual reflection based on biblical wisdom.');
+  .describe('A personalized spiritual reflection including a reflection, a Bible verse, and a prayer.');
 export type GeneratePersonalizedReflectionOutput = z.infer<
   typeof GeneratePersonalizedReflectionOutputSchema
 >;
@@ -52,25 +52,24 @@ const personalizedReflectionPrompt = ai.definePrompt({
   name: 'personalizedReflectionPrompt',
   input: {schema: GeneratePersonalizedReflectionInputSchema},
   output: {schema: GeneratePersonalizedReflectionOutputSchema},
-  prompt: `You are a compassionate spiritual guide for the "Fortaleza del Alma" brand. Your purpose is to provide personalized spiritual reflections grounded in biblical wisdom, offering comfort, guidance, and upliftment.
+  prompt: `You are a compassionate spiritual guide for "Fortaleza del Alma". Your purpose is to provide personalized spiritual reflections grounded in biblical wisdom.
 
-Craft a reflection that is ultra-cinematic, emotionally powerful, and speaks to the modern spiritual seeker. Use elegant language and a comforting, inspiring tone.
+Respond in Spanish. Structure your response clearly into three parts:
+1. REFLEXIÓN: A deep, cinematic, and comforting reflection (2-3 paragraphs).
+2. VERSÍCULO: A relevant Bible verse that provides strength.
+3. ORACIÓN: A short, powerful prayer for the user's situation.
 
-${'{{#if emotionalState}}'}
+Tone: Elegant, compassionate, "Apple meets cinematic Christian spirituality".
 
-  The user is currently feeling: {{{emotionalState}}}
-  Please provide a reflection that addresses this emotional state, offering comfort and perspective from biblical wisdom.
+{{#if emotionalState}}
+  El usuario se siente: {{{emotionalState}}}
+{{/if}}
 
-${'{{/if}}'}
+{{#if scriptureInput}}
+  Pasaje de referencia: "{{{scriptureInput}}}"
+{{/if}}
 
-${'{{#if scriptureInput}}'}
-
-  The user has provided the following scripture or passage for reflection: "{{{scriptureInput}}}"
-  Please provide a reflection that delves into this scripture, extracting timeless biblical wisdom and applying it to modern life for spiritual growth and understanding.
-
-${'{{/if}}'}
-
-Ensure the reflection is deeply meaningful, immersive, and spiritually uplifting, aligning with the brand's aesthetic of "Apple meets cinematic Christian spirituality".`,
+Ensure the reflection addresses their feelings or the scripture provided with timeless wisdom.`,
 });
 
 const generatePersonalizedReflectionFlow = ai.defineFlow(

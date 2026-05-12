@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
-import { Sparkles, Loader2, BookOpen, Quote } from 'lucide-react';
+import { Sparkles, Loader2, BookOpen, Quote, Share2 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useReveal } from '@/hooks/use-reveal';
@@ -19,22 +19,27 @@ export const Reflectify: React.FC = () => {
   const { ref, isVisible } = useReveal();
 
   const handleGenerate = async () => {
-    if (!emotion && !scripture) {
+    if (!emotion.trim() && !scripture.trim()) {
       toast({
         title: "Petición requerida",
-        description: "Por favor, cuéntanos cómo te sientes o danos un versículo.",
+        description: "Por favor, cuéntanos cómo te sientes o danos un versículo para reflexionar.",
         variant: "destructive",
       });
       return;
     }
 
     setLoading(true);
+    setReflection(null);
     try {
       const result = await generatePersonalizedReflection({
         emotionalState: emotion,
         scriptureInput: scripture,
       });
       setReflection(result);
+      toast({
+        title: "Luz recibida",
+        description: "Tu reflexión personalizada ha sido generada con éxito.",
+      });
     } catch (error) {
       toast({
         title: "Sin conexión",
@@ -47,7 +52,7 @@ export const Reflectify: React.FC = () => {
   };
 
   return (
-    <section ref={ref} className="py-24 md:py-48 relative overflow-hidden bg-secondary/20">
+    <section id="reflexiones" ref={ref} className="py-24 md:py-48 relative overflow-hidden bg-secondary/20">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
       
       <div className="container mx-auto px-6 relative z-10">
@@ -126,11 +131,11 @@ export const Reflectify: React.FC = () => {
                   animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
                   exit={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
                   transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-10 md:space-y-16 text-center relative z-10"
+                  className="space-y-8 md:space-y-10 text-center relative z-10 w-full"
                 >
                   <div className="relative">
-                    <Quote className="absolute -top-12 md:-top-20 left-1/2 -translate-x-1/2 h-12 w-12 md:h-24 md:w-24 text-primary/10" />
-                    <div className="text-xl md:text-4xl font-headline text-white leading-[1.6] italic px-4 md:px-8 text-glow">
+                    <Quote className="absolute -top-10 md:-top-16 left-1/2 -translate-x-1/2 h-10 w-10 md:h-20 md:w-20 text-primary/10" />
+                    <div className="text-base md:text-xl font-body text-white/90 leading-relaxed italic px-4 md:px-8 max-h-[450px] overflow-y-auto whitespace-pre-wrap text-left custom-scrollbar">
                       {reflection}
                     </div>
                   </div>
@@ -138,13 +143,24 @@ export const Reflectify: React.FC = () => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.8 }}
+                    className="flex flex-col md:flex-row gap-4 justify-center items-center"
                   >
                     <Button 
                       variant="ghost" 
-                      className="text-primary hover:text-white uppercase tracking-[0.5em] text-[10px] md:text-[12px] font-black transition-all hover:tracking-[0.7em]" 
+                      className="text-primary hover:text-white uppercase tracking-[0.4em] text-[10px] md:text-[11px] font-black transition-all" 
                       onClick={() => setReflection(null)}
                     >
                       Nueva Consulta
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      className="border-primary/20 text-primary hover:bg-primary/10 uppercase tracking-[0.4em] text-[10px] md:text-[11px] font-black rounded-full px-6"
+                      onClick={() => {
+                        navigator.clipboard.writeText(reflection);
+                        toast({ title: "Copiado", description: "La reflexión se ha copiado al portapapeles." });
+                      }}
+                    >
+                      <Share2 className="mr-2 h-4 w-4" /> Compartir
                     </Button>
                   </motion.div>
                 </motion.div>
