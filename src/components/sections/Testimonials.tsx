@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -10,44 +11,44 @@ import {
 } from "@/components/ui/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Quote, Sparkles } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const STORIES = [
   {
     name: "Elena Rodriguez",
     role: "Restauración Emocional",
-    content: "Llegué a este refugio con el corazón fragmentado por la ansiedad. Aquí encontré más que palabras; encontré una paz que sobrepasa todo entendimiento. Mi vida ha sido reconstruida desde los cimientos.",
-    avatar: "https://picsum.photos/seed/face-1/200/200"
+    content: "Llegué a este refugio con el corazón fragmentado por la ansiedad crónica. Aquí encontré más que palabras; encontré una paz que sobrepasa todo entendimiento. Mi vida ha sido reconstruida desde los cimientos de Su amor.",
+    avatar: "https://picsum.photos/seed/face-99/400/400"
   },
   {
     name: "Marcos Valenzuela",
     role: "Líder de Familia",
-    content: "Como padre, sentía que estaba perdiendo el rumbo. Fortaleza del Alma me devolvió la visión espiritual para guiar a los míos. El diseño y la profundidad de cada palabra son un bálsamo para el alma moderna.",
-    avatar: "https://picsum.photos/seed/face-2/200/200"
+    content: "Como padre, sentía que estaba perdiendo el rumbo y la conexión con mis hijos. Fortaleza del Alma me devolvió la visión espiritual para guiar a los míos con gracia. El diseño y la profundidad de cada palabra son un bálsamo necesario.",
+    avatar: "https://picsum.photos/seed/face-88/400/400"
   },
   {
     name: "Claudia Soto",
     role: "Sanidad de Fe",
-    content: "Después de años de sequía espiritual, estas reflexiones fueron la lluvia que mi desierto necesitaba. He sanado heridas que cargué por décadas. Finalmente, me siento en casa.",
-    avatar: "https://picsum.photos/seed/face-3/200/200"
+    content: "Después de años de sequía espiritual, estas reflexiones fueron la lluvia que mi desierto necesitaba. He sanado heridas profundas que cargué por décadas en silencio. Finalmente, después de tanto tiempo, me siento en casa.",
+    avatar: "https://picsum.photos/seed/face-77/400/400"
   },
   {
     name: "Javier M.",
     role: "Renovación Mental",
-    content: "La presión del mundo laboral me estaba consumiendo. Encontrar un espacio que une la excelencia visual con la verdad bíblica cambió mi perspectiva. Ahora camino con fortaleza, no con miedo.",
-    avatar: "https://picsum.photos/seed/face-4/200/200"
+    content: "La presión del mundo laboral me estaba consumiendo vivo. Encontrar un espacio que une la excelencia visual con la verdad bíblica innegociable cambió mi perspectiva por completo. Ahora camino con fortaleza, no con miedo.",
+    avatar: "https://picsum.photos/seed/face-66/400/400"
   },
   {
     name: "Lucía Paredes",
     role: "Esperanza Recobrada",
-    content: "Perdí la esperanza tras una pérdida profunda. Este santuario digital me recordó que Dios está en los detalles y que mi historia aún no termina. Cada amanecer es una nueva oportunidad.",
-    avatar: "https://picsum.photos/seed/face-5/200/200"
+    content: "Perdí la esperanza tras una pérdida profunda que nubló mi juicio. Este santuario digital me recordó que Dios está en los detalles más pequeños y que mi historia aún no termina. Cada amanecer es una promesa cumplida.",
+    avatar: "https://picsum.photos/seed/face-55/400/400"
   }
 ];
 
 export const Testimonials: React.FC = () => {
   return (
-    <section className="py-40 bg-background relative overflow-hidden">
+    <section className="py-48 bg-background relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
       
       {/* Background Atmosphere */}
@@ -58,47 +59,47 @@ export const Testimonials: React.FC = () => {
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 1.5 }}
             viewport={{ once: true }}
-            className="text-center mb-24 space-y-6"
+            className="text-center mb-32 space-y-8"
           >
-            <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] uppercase tracking-[0.4em] font-bold">
-              <Sparkles className="h-3 w-3" />
-              <span>Voces de Luz</span>
+            <div className="inline-flex items-center gap-3 px-8 py-3 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] uppercase tracking-[0.5em] font-black">
+              <Sparkles className="h-3 w-3 animate-pulse" />
+              <span>Voces de Transformación</span>
             </div>
-            <h2 className="text-5xl md:text-7xl font-headline italic text-white">Historias de Esperanza</h2>
-            <p className="text-xl text-foreground/40 max-w-2xl mx-auto font-light leading-relaxed">
-              Testimonios de transformación, sanidad y el poder de una fe renovada en tiempos modernos.
+            <h2 className="text-6xl md:text-8xl font-headline italic text-white leading-tight">Historias de Esperanza</h2>
+            <p className="text-2xl text-foreground/40 max-w-2xl mx-auto font-light leading-relaxed italic">
+              Relatos humanos de sanidad, restauración y el poder inmenso de una fe renovada.
             </p>
           </motion.div>
 
-          <Carousel className="w-full" opts={{ loop: true }}>
+          <Carousel className="w-full" opts={{ loop: true, dragFree: false }}>
             <CarouselContent>
               {STORIES.map((t, i) => (
                 <CarouselItem key={i}>
                   <motion.div 
-                    initial={{ opacity: 0, scale: 0.95 }}
+                    initial={{ opacity: 0, scale: 0.98 }}
                     whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8 }}
-                    className="p-8 md:p-20 text-center space-y-12 glass-card rounded-[3rem] mx-2 relative overflow-hidden"
+                    transition={{ duration: 1.2, ease: "easeOut" }}
+                    className="p-12 md:p-32 text-center space-y-16 glass-card rounded-[4rem] mx-4 relative overflow-hidden border-white/5"
                   >
-                    <Quote className="h-20 w-20 text-primary/10 absolute -top-4 left-1/2 -translate-x-1/2" />
+                    <Quote className="h-32 w-32 text-primary/5 absolute top-10 left-1/2 -translate-x-1/2 -z-0" />
                     
-                    <p className="text-2xl md:text-5xl font-headline text-white/90 leading-tight italic px-4 md:px-12 relative z-10">
+                    <p className="text-3xl md:text-5xl font-headline text-white/90 leading-[1.2] italic px-4 relative z-10">
                       "{t.content}"
                     </p>
                     
-                    <div className="flex flex-col items-center gap-6 relative z-10">
-                      <div className="relative">
-                        <div className="absolute inset-0 bg-primary/30 blur-xl rounded-full" />
-                        <Avatar className="h-24 w-24 border-2 border-primary/30 relative">
+                    <div className="flex flex-col items-center gap-8 relative z-10">
+                      <div className="relative group">
+                        <div className="absolute inset-0 bg-primary/40 blur-2xl rounded-full opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+                        <Avatar className="h-32 w-32 border-2 border-primary/20 relative scale-100 group-hover:scale-110 transition-transform duration-700">
                           <AvatarImage src={t.avatar} className="object-cover" />
-                          <AvatarFallback className="bg-secondary text-primary">{t.name[0]}</AvatarFallback>
+                          <AvatarFallback className="bg-secondary text-primary font-headline text-2xl">{t.name[0]}</AvatarFallback>
                         </Avatar>
                       </div>
-                      <div className="space-y-1">
-                        <div className="text-2xl font-headline text-primary font-medium tracking-wide">{t.name}</div>
-                        <div className="text-xs text-foreground/30 uppercase tracking-[0.3em] font-bold">{t.role}</div>
+                      <div className="space-y-2">
+                        <div className="text-3xl font-headline text-primary font-medium tracking-wide">{t.name}</div>
+                        <div className="text-[10px] text-foreground/30 uppercase tracking-[0.4em] font-black">{t.role}</div>
                       </div>
                     </div>
                   </motion.div>
@@ -106,9 +107,9 @@ export const Testimonials: React.FC = () => {
               ))}
             </CarouselContent>
             
-            <div className="flex justify-center gap-8 mt-16">
-              <CarouselPrevious className="static translate-y-0 h-16 w-16 border-primary/20 hover:bg-primary/10 text-primary bg-transparent" />
-              <CarouselNext className="static translate-y-0 h-16 w-16 border-primary/20 hover:bg-primary/10 text-primary bg-transparent" />
+            <div className="flex justify-center gap-12 mt-20">
+              <CarouselPrevious className="static translate-y-0 h-20 w-20 border-primary/20 hover:bg-primary/10 text-primary bg-transparent rounded-full hover:scale-110 transition-all duration-500" />
+              <CarouselNext className="static translate-y-0 h-20 w-20 border-primary/20 hover:bg-primary/10 text-primary bg-transparent rounded-full hover:scale-110 transition-all duration-500" />
             </div>
           </Carousel>
         </div>
