@@ -27,7 +27,7 @@ const STORIES = [
     role: "Restaurada por Su Gracia",
     content: "Después de años de distanciamiento familiar, la palabra diaria me dio el valor para perdonar. Mi familia ha sido restaurada y mi corazón por fin descansa.",
     avatarId: "portrait-claudia",
-    hint: "elderly woman"
+    hint: "woman face"
   }
 ];
 
