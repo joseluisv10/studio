@@ -1,8 +1,9 @@
+
 import { Hero } from '@/components/sections/Hero';
 import { Reflectify } from '@/components/sections/Reflectify';
 import { PrayerCards } from '@/components/sections/PrayerCards';
 import { Testimonials } from '@/components/sections/Testimonials';
-import { PropheticHub } from '@/components/sections/PropheticHub';
+import { SocialPremium } from '@/components/sections/SocialPremium';
 import { InspirationGrid } from '@/components/sections/InspirationGrid';
 import { FortalezaDiaria } from '@/components/sections/FortalezaDiaria';
 import { CinematicBackground } from '@/components/ui/CinematicBackground';
@@ -56,8 +57,8 @@ export default function Home() {
             <Testimonials />
           </section>
 
-          <section id="mision" aria-label="Nuestra Misión y Comunidad">
-            <PropheticHub />
+          <section id="mision" aria-label="Nuestra Misión y Comunidad de Redes Sociales">
+            <SocialPremium />
           </section>
 
           <section id="unirse" aria-label="Suscripción a Fortaleza del Alma">
@@ -82,10 +83,10 @@ export default function Home() {
                   Un refugio cinematográfico dedicado a elevar el espíritu humano a través de la verdad eterna y el diseño que honra la Divinidad. 
                 </p>
                 <div className="flex flex-wrap gap-4 md:gap-6">
-                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="Instagram próximamente">
+                  <a href="https://www.instagram.com/fortalezadelalma.oficial/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="Instagram Oficial">
                     <Instagram className="h-6 w-6" />
                   </a>
-                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="TikTok próximamente">
+                  <a href="https://www.tiktok.com/@fortaleza_del_alma" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="TikTok Oficial">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
                       <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
                     </svg>
@@ -93,10 +94,10 @@ export default function Home() {
                   <a href="https://www.pinterest.com/fortalezadelalmaoficial/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="Pinterest oficial">
                     <PinterestIcon className="h-6 w-6" />
                   </a>
-                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="YouTube próximamente">
+                  <a href="https://www.youtube.com/@FortalezaDelAlmaOficial" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="YouTube oficial">
                     <Youtube className="h-6 w-6" />
                   </a>
-                  <a href="#" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="Facebook próximamente">
+                  <a href="https://www.facebook.com/fortalezadelalma.oficial/" target="_blank" rel="noopener noreferrer" className="p-4 rounded-2xl bg-white/5 hover:bg-primary/20 hover:text-primary transition-all hover:scale-110" aria-label="Facebook oficial">
                     <Facebook className="h-6 w-6" />
                   </a>
                 </div>
