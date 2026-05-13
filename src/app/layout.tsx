@@ -2,6 +2,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import { FirebaseClientProvider } from "@/firebase";
 
 export const metadata: Metadata = {
   title: 'Fortaleza del Alma | Refugio de Fe, Paz y Esperanza',
@@ -48,7 +49,9 @@ export default function RootLayout({
         <meta name="theme-color" content="#050505" />
       </head>
       <body className="font-body antialiased bg-background text-foreground overflow-x-hidden selection:bg-primary/30">
-        {children}
+        <FirebaseClientProvider>
+          {children}
+        </FirebaseClientProvider>
         <Toaster />
       </body>
     </html>

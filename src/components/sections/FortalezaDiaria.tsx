@@ -1,27 +1,86 @@
+
 "use client";
 
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { CheckCircle2, Heart } from 'lucide-react';
+import { CheckCircle2, Heart, Loader2 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 import { useReveal } from '@/hooks/use-reveal';
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 export const FortalezaDiaria: React.FC = () => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const { ref, isVisible } = useReveal();
+  const db = useFirestore();
+
+  const validateEmail = (email: string) => {
+    return String(email)
+      .toLowerCase()
+      .match(
+        /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+      );
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
     
-    setSubmitted(true);
-    toast({
-      title: "Pacto de Luz Iniciado",
-      description: "Recibirás tu primera fortaleza mañana al amanecer.",
-    });
+    if (!email) {
+      toast({
+        title: "Campo requerido",
+        description: "Por favor ingresa un correo.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      toast({
+        title: "Correo inválido",
+        description: "Por favor ingresa un correo válido.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setLoading(true);
+
+    const docRef = doc(db, 'suscriptores', email.toLowerCase().trim());
+    
+    setDoc(docRef, {
+      email: email.toLowerCase().trim(),
+      createdAt: serverTimestamp(),
+      source: "landing_fortaleza_del_alma"
+    }, { merge: true })
+      .then(() => {
+        setSubmitted(true);
+        setLoading(false);
+        toast({
+          title: "Pacto de Luz Iniciado",
+          description: "🙏 Gracias por unirte a Fortaleza del Alma. Recibirás mensajes de fe y fortaleza.",
+        });
+      })
+      .catch(async (error) => {
+        setLoading(false);
+        const permissionError = new FirestorePermissionError({
+          path: docRef.path,
+          operation: 'write',
+          requestResourceData: { email }
+        });
+        errorEmitter.emit('permission-error', permissionError);
+        
+        toast({
+          title: "Error de conexión",
+          description: "No pudimos registrar tu correo. Inténtalo de nuevo pronto.",
+          variant: "destructive",
+        });
+      });
   };
 
   return (
@@ -66,9 +125,14 @@ export const FortalezaDiaria: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                disabled={loading}
               />
-              <Button type="submit" className="bg-primary hover:bg-primary/80 text-primary-foreground h-14 md:h-20 px-8 md:px-14 rounded-full md:rounded-[2.5rem] text-base md:text-xl font-bold tracking-widest uppercase transition-all cinematic-glow">
-                Consagrar
+              <Button 
+                type="submit" 
+                disabled={loading}
+                className="bg-primary hover:bg-primary/80 text-primary-foreground h-14 md:h-20 px-8 md:px-14 rounded-full md:rounded-[2.5rem] text-base md:text-xl font-bold tracking-widest uppercase transition-all cinematic-glow"
+              >
+                {loading ? <Loader2 className="h-6 w-6 animate-spin" /> : 'Consagrar'}
               </Button>
             </motion.form>
           ) : (
