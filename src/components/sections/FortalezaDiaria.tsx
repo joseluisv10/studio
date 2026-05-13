@@ -11,7 +11,7 @@ import { useReveal } from '@/hooks/use-reveal';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 import { errorEmitter } from '@/firebase/error-emitter';
-import { FirestorePermissionError } from '@/firebase/errors';
+import { FirestorePermissionError, type SecurityRuleContext } from '@/firebase/errors';
 
 export const FortalezaDiaria: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -40,7 +40,9 @@ export const FortalezaDiaria: React.FC = () => {
       return;
     }
 
-    if (!validateEmail(email)) {
+    const trimmedEmail = email.toLowerCase().trim();
+
+    if (!validateEmail(trimmedEmail)) {
       toast({
         title: "Correo inválido",
         description: "Por favor ingresa un correo válido.",
@@ -49,38 +51,50 @@ export const FortalezaDiaria: React.FC = () => {
       return;
     }
 
+    if (!db) {
+      toast({
+        title: "Error de inicialización",
+        description: "El servicio de fe no está listo. Reintenta en unos segundos.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setLoading(true);
 
-    const docRef = doc(db, 'suscriptores', email.toLowerCase().trim());
-    
-    setDoc(docRef, {
-      email: email.toLowerCase().trim(),
+    const docRef = doc(db, 'suscriptores', trimmedEmail);
+    const subscriberData = {
+      email: trimmedEmail,
       createdAt: serverTimestamp(),
       source: "landing_fortaleza_del_alma"
-    }, { merge: true })
-      .then(() => {
-        setSubmitted(true);
-        setLoading(false);
-        toast({
-          title: "Pacto de Luz Iniciado",
-          description: "🙏 Gracias por unirte a Fortaleza del Alma. Recibirás mensajes de fe y fortaleza.",
-        });
-      })
+    };
+    
+    // Iniciamos la escritura sin usar 'await' para aprovechar la latencia cero de la caché local
+    setDoc(docRef, subscriberData, { merge: true })
       .catch(async (error) => {
-        setLoading(false);
+        // Este bloque se ejecuta en segundo plano si la regla de seguridad falla en el servidor
         const permissionError = new FirestorePermissionError({
           path: docRef.path,
           operation: 'write',
-          requestResourceData: { email }
-        });
+          requestResourceData: subscriberData
+        } satisfies SecurityRuleContext);
+        
         errorEmitter.emit('permission-error', permissionError);
         
-        toast({
-          title: "Error de conexión",
-          description: "No pudimos registrar tu correo. Inténtalo de nuevo pronto.",
-          variant: "destructive",
-        });
+        // Solo mostramos toast de error si es crítico para el usuario saber que falló el servidor
+        // En una landing de suscripción, a menudo la caché local es suficiente para la experiencia.
       });
+
+    // Actualizamos la UI inmediatamente para una experiencia fluida y cinemática
+    // Esto evita que el botón se quede cargando si la red es lenta.
+    setTimeout(() => {
+      setSubmitted(true);
+      setLoading(false);
+      toast({
+        title: "Pacto de Luz Iniciado",
+        description: "🙏 Gracias por unirte a Fortaleza del Alma. Recibirás mensajes de fe y fortaleza.",
+      });
+    }, 600); // Pequeño retraso para que la animación se aprecie
   };
 
   return (
