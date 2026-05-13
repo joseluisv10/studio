@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Youtube, Facebook, Instagram, Share2, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Youtube, Facebook, Instagram, Share2, Sparkles, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { PinterestIcon } from '@/components/ui/icons/PinterestIcon';
 import { Button } from '@/components/ui/button';
 import { useReveal } from '@/hooks/use-reveal';
@@ -28,6 +28,14 @@ const SOCIAL_LINKS = [
     url: "https://www.facebook.com/fortalezadelalma.oficial/",
     featured: true,
     label: "COMUNIDAD DE FE",
+  },
+  {
+    name: "WhatsApp",
+    icon: <MessageCircle className="h-6 w-6 md:h-8 md:w-8" />,
+    url: "https://wa.me/51912651785?text=Hola%20🙏%20Quiero%20unirme%20a%20Fortaleza%20del%20Alma",
+    featured: true,
+    label: "COMUNIDAD PRIVADA",
+    description: "Recibe reflexiones, mensajes de fe y palabras que fortalezcan tu alma cada día 🙏"
   },
   {
     name: "Instagram",
@@ -83,7 +91,7 @@ export const SocialPremium: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {SOCIAL_LINKS.map((social, i) => (
               <motion.a
                 key={social.name}
@@ -93,18 +101,26 @@ export const SocialPremium: React.FC = () => {
                 initial={{ opacity: 0, y: 40 }}
                 animate={isVisible ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 1.2, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className={`group relative flex flex-col items-center justify-center p-8 md:p-12 rounded-[2rem] border border-white/5 bg-white/[0.02] transition-all duration-700 hover:border-primary/40 hover:bg-white/[0.05] hover:shadow-[0_20px_60px_rgba(212,175,55,0.1)] ${social.featured ? 'lg:col-span-1 shadow-lg' : ''}`}
+                className={`group relative flex flex-col items-center justify-center p-8 md:p-12 rounded-[2rem] border border-white/5 bg-white/[0.02] transition-all duration-700 hover:border-primary/40 hover:bg-white/[0.05] hover:shadow-[0_20px_60px_rgba(212,175,55,0.1)] ${social.featured ? 'shadow-lg border-primary/10' : ''}`}
               >
                 <div className={`p-4 md:p-6 rounded-2xl bg-primary/5 text-primary mb-6 transition-all duration-700 group-hover:scale-110 group-hover:bg-primary/20 group-hover:text-glow`}>
                   {social.icon}
                 </div>
-                <div className="text-center space-y-2">
-                  <div className="text-[10px] font-black tracking-[0.3em] text-primary/40 uppercase group-hover:text-primary transition-colors">
-                    {social.label}
+                <div className="text-center space-y-4">
+                  <div className="space-y-2">
+                    <div className="text-[10px] font-black tracking-[0.3em] text-primary/40 uppercase group-hover:text-primary transition-colors">
+                      {social.label}
+                    </div>
+                    <div className="text-xl md:text-2xl font-headline italic text-white/80 group-hover:text-white transition-colors">
+                      {social.name}
+                    </div>
                   </div>
-                  <div className="text-xl md:text-2xl font-headline italic text-white/80 group-hover:text-white transition-colors">
-                    {social.name}
-                  </div>
+                  
+                  {social.description && (
+                    <p className="text-sm text-foreground/40 italic font-light leading-relaxed max-w-[250px] mx-auto group-hover:text-foreground/60 transition-colors">
+                      {social.description}
+                    </p>
+                  )}
                 </div>
                 
                 {/* Visual Accent for featured cards */}
