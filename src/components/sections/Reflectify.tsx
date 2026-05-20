@@ -82,7 +82,6 @@ export const Reflectify: React.FC = () => {
         // Intentamos usar el agente de IA si está disponible, sino usamos el fallback local
         let result = "";
         try {
-          // Intentamos la llamada real (esto fallará si no hay API Key, activando el catch)
           const aiResult = await generatePersonalizedReflection({
             emotionalState: emotion,
             scriptureInput: scripture,
@@ -177,10 +176,10 @@ export const Reflectify: React.FC = () => {
               <Button 
                 onClick={handleGenerate}
                 disabled={loading}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground h-16 md:h-24 rounded-[2rem] cinematic-glow text-lg md:text-2xl font-bold tracking-widest uppercase mt-10 md:mt-0 transition-all hover:scale-[1.02] active:scale-95"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground h-14 md:h-16 rounded-full cinematic-glow text-sm md:text-base font-bold tracking-[0.3em] uppercase mt-10 md:mt-0 transition-all hover:scale-[1.05] active:scale-95 flex items-center justify-center gap-4 shadow-[0_15px_40px_rgba(212,175,55,0.15)]"
               >
-                {loading ? <Loader2 className="animate-spin mr-3 h-6 w-6" /> : <Sparkles className="mr-3 h-6 w-6" />}
-                {loading ? 'Consultando...' : 'Generar Reflexión'}
+                {loading ? <Loader2 className="animate-spin h-4 w-4 md:h-5 md:w-5" /> : <Sparkles className="h-4 w-4 md:h-5 md:w-5" />}
+                <span>{loading ? 'Consultando...' : 'Generar Reflexión'}</span>
               </Button>
             </Card>
           </motion.div>
