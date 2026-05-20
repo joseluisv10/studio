@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-christ",
-      "description": "Cinematic silhouette of Christ in golden divine light",
-      "imageUrl": "https://picsum.photos/seed/spirit-1/1920/1080",
-      "imageHint": "Jesus silhouette"
+      "description": "Un majestuoso parque lleno de árboles en primavera con rayos de luz divina filtrándose entre las hojas",
+      "imageUrl": "https://picsum.photos/seed/spring-park-spirit/1920/1080",
+      "imageHint": "spring park"
     },
     {
       "id": "portrait-elena",
