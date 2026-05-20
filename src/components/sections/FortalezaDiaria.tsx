@@ -1,42 +1,19 @@
 
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { CheckCircle2, Heart, Loader2, AlertCircle } from 'lucide-react';
+import { CheckCircle2, Heart, Loader2 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 import { useReveal } from '@/hooks/use-reveal';
-import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
-import { useFirestore } from '@/firebase';
-import { errorEmitter } from '@/firebase/error-emitter';
-import { FirestorePermissionError, type SecurityRuleContext } from '@/firebase/errors';
 
 export const FortalezaDiaria: React.FC = () => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const { ref, isVisible } = useReveal();
-  const db = useFirestore();
-
-  // Prueba de conexión automática al montar el componente
-  useEffect(() => {
-    if (db) {
-      const testRef = doc(db, 'subscribers', 'test_connection');
-      setDoc(testRef, { 
-        test: true, 
-        timestamp: serverTimestamp(),
-        message: "Verificando santuario..." 
-      }, { merge: true })
-      .then(() => {
-        console.log("Firestore connected successfully");
-      })
-      .catch((err) => {
-        console.warn("Firestore connection check pending or restricted:", err.message);
-      });
-    }
-  }, [db]);
 
   const validateEmail = (email: string) => {
     return String(email)
@@ -71,73 +48,52 @@ export const FortalezaDiaria: React.FC = () => {
 
     setLoading(true);
 
-    // Timeout de seguridad de 10 segundos para evitar bloqueos
-    const timeoutPromise = new Promise((_, reject) => 
-      setTimeout(() => reject(new Error("TIMEOUT")), 10000)
-    );
+    // Controller para el timeout de 8 segundos exigido
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
-      if (!db) throw new Error("FIREBASE_NOT_INITIALIZED");
-
-      const firestoreAction = (async () => {
-        const docRef = doc(db, 'subscribers', trimmedEmail);
-        
-        // Verificar duplicados antes de guardar
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          return "EXISTS";
-        }
-
-        const subscriberData = {
+      // Usamos FormSubmit para máxima estabilidad en el lanzamiento
+      const response = await fetch("https://formsubmit.co/ajax/fortalezadelalma.oficial@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
           email: trimmedEmail,
-          createdAt: serverTimestamp(),
+          _subject: "Nuevo Suscriptor - Fortaleza del Alma",
           source: "landing_page",
           status: "pending_welcome_email"
-        };
-        
-        await setDoc(docRef, subscriberData);
-        return "SUCCESS";
-      })();
+        }),
+        signal: controller.signal
+      });
 
-      const result = await Promise.race([firestoreAction, timeoutPromise]);
+      clearTimeout(timeoutId);
 
-      if (result === "EXISTS") {
-        toast({
-          title: "Ya registrado",
-          description: "Este correo ya está consagrado en nuestra comunidad.",
-          variant: "destructive",
-        });
-      } else if (result === "SUCCESS") {
+      if (response.ok) {
         setSubmitted(true);
+        setEmail('');
         toast({
-          title: "Pacto de Luz Iniciado",
+          title: "Registro Exitoso",
           description: "Gracias por unirte a Fortaleza del Alma. Tu correo ha sido registrado correctamente.",
         });
+      } else {
+        throw new Error("SERVER_ERROR");
       }
     } catch (error: any) {
       console.error("Error en el registro:", error);
       
-      const isConnectionError = error.message === "TIMEOUT" || 
-                                error.code === 'unavailable' || 
-                                error.message?.includes('offline');
-
+      const isTimeout = error.name === 'AbortError';
       toast({
-        title: "Error de conexión",
-        description: isConnectionError 
-          ? "No se pudo conectar con la base de datos Firebase." 
-          : "Hubo un problema al procesar tu registro. Revisa tu conexión.",
+        title: isTimeout ? "Error de conexión" : "Error de registro",
+        description: isTimeout 
+          ? "La conexión tardó demasiado. Revisa tu internet." 
+          : "No pudimos registrar tu correo. Inténtalo nuevamente.",
         variant: "destructive",
       });
-
-      if (error.code === 'permission-denied') {
-        const permissionError = new FirestorePermissionError({
-          path: `subscribers/${trimmedEmail}`,
-          operation: 'create',
-          requestResourceData: { email: trimmedEmail }
-        } satisfies SecurityRuleContext);
-        errorEmitter.emit('permission-error', permissionError);
-      }
     } finally {
+      // El botón vuelve a estar activo pase lo que pase
       setLoading(false);
     }
   };
