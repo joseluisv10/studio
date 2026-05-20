@@ -9,40 +9,40 @@ export const CinematicBackground: React.FC = () => {
   const y = useTransform(scrollY, [0, 1000], [0, 200]);
 
   useEffect(() => {
-    const newParticles = Array.from({ length: 50 }).map(() => ({
+    const newParticles = Array.from({ length: 65 }).map(() => ({
       x: Math.random() * 100,
       y: Math.random() * 100,
-      size: Math.random() * 1.5 + 0.5, // Micro particles for premium feel
-      duration: Math.random() * 25 + 15,
-      delay: Math.random() * -25,
+      size: Math.random() * 2 + 0.8, // Slightly larger premium particles
+      duration: Math.random() * 30 + 20,
+      delay: Math.random() * -30,
     }));
     setParticles(newParticles);
   }, []);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-background">
-      {/* Deep Background Gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(212,175,55,0.03)_0%,_transparent_60%)]" />
+      {/* Deep Background Gradient - Stronger contrast */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(212,175,55,0.06)_0%,_transparent_65%)]" />
       
-      {/* Volumetric God Rays - More subtle gold tones */}
+      {/* Volumetric God Rays - More visible gold tones */}
       <motion.div 
         style={{ y }}
-        className="absolute -top-[20%] -left-[10%] w-[120%] h-[150%] opacity-15"
+        className="absolute -top-[20%] -left-[10%] w-[120%] h-[150%] opacity-25"
       >
-        <div className="absolute top-0 left-1/4 w-[25%] h-full god-ray rotate-[-18deg] opacity-40" />
-        <div className="absolute top-0 left-1/2 w-[18%] h-full god-ray rotate-[-12deg] opacity-30" />
-        <div className="absolute top-0 right-1/4 w-[12%] h-full god-ray rotate-[-6deg] opacity-15" />
+        <div className="absolute top-0 left-1/4 w-[30%] h-full god-ray rotate-[-18deg] opacity-45" />
+        <div className="absolute top-0 left-1/2 w-[22%] h-full god-ray rotate-[-12deg] opacity-35" />
+        <div className="absolute top-0 right-1/4 w-[15%] h-full god-ray rotate-[-6deg] opacity-20" />
       </motion.div>
 
-      {/* Floating Particles - Golden and discrete */}
+      {/* Floating Particles - Golden and discrete but noticeable */}
       {particles.map((p, i) => (
         <motion.div
           key={i}
-          className="absolute bg-primary/20 rounded-full blur-[0.5px]"
+          className="absolute bg-primary/30 rounded-full blur-[0.8px]"
           initial={{ y: `${p.y}%`, x: `${p.x}%`, opacity: 0 }}
           animate={{ 
-            y: [`${p.y}%`, `${p.y - 8}%`, `${p.y}%`],
-            opacity: [0.1, 0.4, 0.1]
+            y: [`${p.y}%`, `${p.y - 12}%`, `${p.y}%`],
+            opacity: [0.15, 0.5, 0.15]
           }}
           transition={{ 
             duration: p.duration, 
@@ -57,11 +57,11 @@ export const CinematicBackground: React.FC = () => {
         />
       ))}
 
-      {/* Dynamic Vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_rgba(0,0,0,0.5)_75%,_rgba(0,0,0,0.9)_100%)] pointer-events-none" />
+      {/* Dynamic Vignette - Stronger for cinematic depth */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_rgba(0,0,0,0.6)_80%,_rgba(0,0,0,0.95)_100%)] pointer-events-none" />
       
-      {/* Cinematic Texture Overlay */}
-      <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
+      {/* Cinematic Texture Overlay - More perceptible noise */}
+      <div className="absolute inset-0 opacity-[0.06] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
     </div>
   );
 };

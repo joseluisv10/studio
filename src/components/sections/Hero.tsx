@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useRef } from 'react';
@@ -17,7 +16,7 @@ export const Hero: React.FC = () => {
   });
 
   const imgScale = useTransform(scrollYProgress, [0, 1], [1.1, 1.4]);
-  const imgOpacity = useTransform(scrollYProgress, [0, 0.8], [0.6, 0.15]);
+  const imgOpacity = useTransform(scrollYProgress, [0, 0.8], [0.55, 0.15]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
@@ -54,7 +53,7 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section id="inicio" ref={containerRef} className="relative h-[100svh] w-full flex items-center justify-center overflow-hidden">
+    <section id="inicio" ref={containerRef} className="relative h-[100svh] w-full flex items-center justify-center overflow-hidden bg-background">
       {/* Immersive Fullscreen Background Layers */}
       <motion.div style={{ scale: imgScale, opacity: imgOpacity }} className="absolute inset-0 z-0">
         <Image
@@ -65,48 +64,52 @@ export const Hero: React.FC = () => {
           priority
           data-ai-hint="divine light"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full h-1/2 light-bloom opacity-30 animate-divine-pulse" />
+        {/* Enhanced Depth Gradients */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-full h-1/2 light-bloom opacity-40 animate-divine-pulse" />
       </motion.div>
 
       {/* Volumetric Fog Effect */}
       <div className="absolute inset-0 z-[1] fog-overlay pointer-events-none" />
 
-      {/* Floating Ambient Particles */}
+      {/* Floating Ambient Particles - Enhanced Visibility */}
       <div className="absolute inset-0 z-[2] overflow-hidden pointer-events-none">
-        {Array.from({ length: 30 }).map((_, i) => (
+        {Array.from({ length: 45 }).map((_, i) => (
           <motion.div
             key={i}
-            className="absolute bg-primary/10 rounded-full blur-[2px]"
+            className="absolute bg-primary/25 rounded-full blur-[1.5px]"
             initial={{ 
               x: `${Math.random() * 100}%`, 
               y: `${Math.random() * 100}%`,
-              scale: Math.random() * 2,
+              scale: Math.random() * 2.5,
               opacity: 0 
             }}
             animate={{ 
-              y: [`${Math.random() * 100}%`, `${Math.random() * 100 - 10}%`],
-              opacity: [0, 0.3, 0],
-              scale: [1, 1.8, 1]
+              y: [`${Math.random() * 100}%`, `${Math.random() * 100 - 15}%`],
+              opacity: [0, 0.45, 0],
+              scale: [1, 2, 1]
             }}
             transition={{ 
-              duration: 30 + Math.random() * 30, 
+              duration: 25 + Math.random() * 35, 
               repeat: Infinity, 
               ease: "linear" 
             }}
-            style={{ width: '2px', height: '2px' }}
+            style={{ width: '2.5px', height: '2.5px' }}
           />
         ))}
       </div>
 
-      {/* Premium Editorial Layout - Enhanced spacing for hierarchy */}
+      {/* Premium Editorial Layout */}
       <motion.div 
         style={{ y: textY, opacity: textOpacity }}
         className="relative z-10 container mx-auto px-6 pt-64 md:pt-80"
       >
         <div className="max-w-6xl mx-auto flex flex-col items-center md:items-start text-center md:text-left gap-12 md:gap-24">
-          <div className="space-y-6">
+          <div className="space-y-6 relative">
+            {/* Soft title glow behind text */}
+            <div className="absolute -inset-20 title-radial-glow opacity-60 -z-10 pointer-events-none blur-[50px]" />
+            
             <motion.h1 
               initial={{ opacity: 0, y: 60, filter: 'blur(10px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -125,11 +128,11 @@ export const Hero: React.FC = () => {
               transition={{ delay: 1.2, duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
               className="flex items-center justify-center md:justify-start gap-4 md:gap-8"
             >
-              <div className="h-px w-12 md:w-32 bg-primary/30" />
-              <span className="text-primary/60 text-[10px] md:text-base font-bold uppercase tracking-[0.6em] md:tracking-[1em] font-headline italic whitespace-nowrap">
+              <div className="h-px w-12 md:w-32 bg-primary/40" />
+              <span className="text-primary/70 text-[10px] md:text-base font-bold uppercase tracking-[0.6em] md:tracking-[1em] font-headline italic whitespace-nowrap">
                 Establecido en la Eternidad
               </span>
-              <div className="h-px w-12 md:hidden bg-primary/30" />
+              <div className="h-px w-12 md:hidden bg-primary/40" />
             </motion.div>
 
             <motion.div
@@ -138,7 +141,7 @@ export const Hero: React.FC = () => {
               transition={{ delay: 1.8, duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-10 md:space-y-16"
             >
-              <p className="text-lg md:text-4xl text-white/70 font-body max-w-3xl mx-auto md:mx-0 leading-relaxed font-light italic">
+              <p className="text-lg md:text-4xl text-white/75 font-body max-w-3xl mx-auto md:mx-0 leading-relaxed font-light italic">
                 "Donde las sombras del mundo se disuelven ante la majestuosidad de Su presencia sanadora."
               </p>
 
@@ -146,7 +149,7 @@ export const Hero: React.FC = () => {
                 <Button 
                   onClick={scrollToJoin}
                   size="lg" 
-                  className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground h-16 md:h-22 px-12 md:px-16 rounded-full text-lg md:text-2xl font-bold cinematic-glow transition-all hover:scale-105 active:scale-95"
+                  className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground h-16 md:h-22 px-12 md:px-16 rounded-full text-lg md:text-2xl font-bold cinematic-glow transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(212,175,55,0.3)]"
                 >
                   <Flame className="mr-3 h-6 w-6 fill-primary-foreground" /> Iniciar Viaje
                 </Button>
@@ -154,7 +157,7 @@ export const Hero: React.FC = () => {
                   asChild
                   size="lg" 
                   variant="outline" 
-                  className="w-full sm:w-auto border-white/10 hover:bg-white/10 backdrop-blur-md text-white/90 h-16 md:h-22 px-12 md:px-16 rounded-full text-lg md:text-2xl font-medium transition-all hover:scale-105 active:scale-95"
+                  className="w-full sm:w-auto border-white/20 hover:bg-white/10 backdrop-blur-md text-white/90 h-16 md:h-22 px-12 md:px-16 rounded-full text-lg md:text-2xl font-medium transition-all hover:scale-105 active:scale-95"
                 >
                   <a href="https://youtube.com/@fortalezadelalma" target="_blank" rel="noopener noreferrer">
                     <Youtube className="mr-3 h-6 w-6" /> Ver Prédicas
@@ -169,7 +172,7 @@ export const Hero: React.FC = () => {
       {/* Animated Scroll Indicator */}
       <motion.div 
         initial={{ opacity: 0 }}
-        animate={{ opacity: 0.4 }}
+        animate={{ opacity: 0.5 }}
         transition={{ delay: 3.5, duration: 1.5 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer"
         onClick={scrollToContent}
