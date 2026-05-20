@@ -1,18 +1,20 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { CheckCircle2, Heart, Loader2 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 import { useReveal } from '@/hooks/use-reveal';
+import { cn } from '@/lib/utils';
 
 export const FortalezaDiaria: React.FC = () => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [isEmailValid, setIsEmailValid] = useState<boolean | null>(null);
   const { ref, isVisible } = useReveal();
 
   const validateEmail = (email: string) => {
@@ -22,6 +24,14 @@ export const FortalezaDiaria: React.FC = () => {
         /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
       );
   };
+
+  useEffect(() => {
+    if (email.length > 0) {
+      setIsEmailValid(!!validateEmail(email));
+    } else {
+      setIsEmailValid(null);
+    }
+  }, [email]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,6 +50,7 @@ export const FortalezaDiaria: React.FC = () => {
     const trimmedEmail = email.toLowerCase().trim();
 
     if (!validateEmail(trimmedEmail)) {
+      setIsEmailValid(false);
       toast({
         title: "Correo inválido",
         description: "Por favor ingresa un correo válido.",
@@ -55,6 +66,7 @@ export const FortalezaDiaria: React.FC = () => {
       setSubmitted(true);
       setEmail('');
       setLoading(false);
+      setIsEmailValid(null);
       toast({
         title: "Solicitud Recibida",
         description: "Gracias por unirte a Fortaleza del Alma. Hemos recibido tu solicitud correctamente.",
@@ -100,7 +112,11 @@ export const FortalezaDiaria: React.FC = () => {
               <Input 
                 type="email" 
                 placeholder="Tu esencia (email)..." 
-                className="bg-black/60 border-white/5 h-14 md:h-20 rounded-full md:rounded-[2.5rem] px-6 md:px-10 text-base md:text-xl focus:ring-primary focus:border-primary/50 transition-all backdrop-blur-3xl text-white/80 placeholder:text-white/20"
+                className={cn(
+                  "bg-black/60 border-white/5 h-14 md:h-20 rounded-full md:rounded-[2.5rem] px-6 md:px-10 text-base md:text-xl transition-all backdrop-blur-3xl text-white/80 placeholder:text-white/20",
+                  isEmailValid === true && "border-primary/50 ring-1 ring-primary/20",
+                  isEmailValid === false && "border-red-500/30 ring-1 ring-red-500/10"
+                )}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
