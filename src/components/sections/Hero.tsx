@@ -59,11 +59,11 @@ export const Hero: React.FC = () => {
       <motion.div style={{ scale: imgScale, opacity: imgOpacity }} className="absolute inset-0 z-0">
         <Image
           src={heroImg?.imageUrl || ''}
-          alt={heroImg?.description || 'Parque primaveral con luz divina'}
+          alt={heroImg?.description || 'Presencia divina en el santuario'}
           fill
           className="object-cover"
           priority
-          data-ai-hint="spring park"
+          data-ai-hint="divine light"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute inset-0 bg-black/50" />
