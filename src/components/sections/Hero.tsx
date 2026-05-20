@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef } from 'react';
@@ -58,11 +59,11 @@ export const Hero: React.FC = () => {
       <motion.div style={{ scale: imgScale, opacity: imgOpacity }} className="absolute inset-0 z-0">
         <Image
           src={heroImg?.imageUrl || ''}
-          alt={heroImg?.description || 'Refugio espiritual'}
+          alt={heroImg?.description || 'Parque primaveral con luz divina'}
           fill
           className="object-cover"
           priority
-          data-ai-hint="Jesus silhouette golden light rays"
+          data-ai-hint="spring park"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute inset-0 bg-black/50" />
