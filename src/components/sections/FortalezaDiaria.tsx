@@ -17,17 +17,39 @@ export const FortalezaDiaria: React.FC = () => {
   const [isEmailValid, setIsEmailValid] = useState<boolean | null>(null);
   const { ref, isVisible } = useReveal();
 
-  const validateEmail = (email: string) => {
-    return String(email)
-      .toLowerCase()
-      .match(
-        /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-      );
+  const ALLOWED_DOMAINS = [
+    'gmail.com', 
+    'hotmail.com', 
+    'outlook.com', 
+    'yahoo.com', 
+    'icloud.com', 
+    'live.com', 
+    'msn.com', 
+    'aol.com', 
+    'protonmail.com'
+  ];
+
+  const validateEmailStrict = (email: string) => {
+    const trimmed = email.toLowerCase().trim();
+    
+    // 1. Basic format regex
+    const formatRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    if (!formatRegex.test(trimmed)) return false;
+
+    // 2. Block invalid characters/patterns
+    if (trimmed.includes(' ') || trimmed.includes('..') || trimmed.endsWith('.')) return false;
+
+    // 3. Domain whitelist
+    const parts = trimmed.split('@');
+    if (parts.length !== 2) return false;
+    
+    const domain = parts[1];
+    return ALLOWED_DOMAINS.includes(domain);
   };
 
   useEffect(() => {
     if (email.length > 0) {
-      setIsEmailValid(!!validateEmail(email));
+      setIsEmailValid(validateEmailStrict(email));
     } else {
       setIsEmailValid(null);
     }
@@ -38,7 +60,9 @@ export const FortalezaDiaria: React.FC = () => {
     
     // Integración real de email pendiente para producción.
     
-    if (!email) {
+    const trimmedEmail = email.toLowerCase().trim();
+
+    if (!trimmedEmail) {
       toast({
         title: "Campo requerido",
         description: "Por favor ingresa un correo.",
@@ -47,13 +71,11 @@ export const FortalezaDiaria: React.FC = () => {
       return;
     }
 
-    const trimmedEmail = email.toLowerCase().trim();
-
-    if (!validateEmail(trimmedEmail)) {
+    if (!validateEmailStrict(trimmedEmail)) {
       setIsEmailValid(false);
       toast({
-        title: "Correo inválido",
-        description: "Por favor ingresa un correo válido.",
+        title: "Correo no admitido",
+        description: "Por favor ingresa un correo válido de uso común (Gmail, Hotmail, etc).",
         variant: "destructive",
       });
       return;
@@ -109,19 +131,21 @@ export const FortalezaDiaria: React.FC = () => {
               onSubmit={handleSubmit} 
               className="flex flex-col md:flex-row gap-4 md:gap-6 max-w-2xl mx-auto pt-6 md:pt-10"
             >
-              <Input 
-                type="email" 
-                placeholder="Tu esencia (email)..." 
-                className={cn(
-                  "bg-black/60 border-white/5 h-14 md:h-20 rounded-full md:rounded-[2.5rem] px-6 md:px-10 text-base md:text-xl transition-all backdrop-blur-3xl text-white/80 placeholder:text-white/20",
-                  isEmailValid === true && "border-primary/50 ring-1 ring-primary/20",
-                  isEmailValid === false && "border-red-500/30 ring-1 ring-red-500/10"
-                )}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                disabled={loading}
-              />
+              <div className="flex-1 relative">
+                <Input 
+                  type="email" 
+                  placeholder="Tu esencia (email)..." 
+                  className={cn(
+                    "bg-black/60 border-white/5 h-14 md:h-20 rounded-full md:rounded-[2.5rem] px-6 md:px-10 text-base md:text-xl transition-all backdrop-blur-3xl text-white/80 placeholder:text-white/20",
+                    isEmailValid === true && "border-primary/50 ring-1 ring-primary/20",
+                    isEmailValid === false && "border-red-500/30 ring-1 ring-red-500/10"
+                  )}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  disabled={loading}
+                />
+              </div>
               <Button 
                 type="submit" 
                 disabled={loading}
