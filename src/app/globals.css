@@ -119,6 +119,19 @@
   }
 }
 
+/* Hide debug indicators and issue buttons in production */
+#__next-error-overlay-button,
+.nextjs-toast-errors-parent,
+.nextjs-static-indicator,
+[data-nextjs-dialog-overlay],
+#genkit-dev-token-dialog,
+.issue-button-debug {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
 @keyframes slow-rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
