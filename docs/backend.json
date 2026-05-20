@@ -19,16 +19,21 @@
         "source": {
           "type": "string",
           "description": "Punto de origen del registro (ej. landing_page)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_welcome_email", "active", "unsubscribed"],
+          "description": "Estado del flujo de bienvenida por correo."
         }
       },
-      "required": ["email", "createdAt", "source"]
+      "required": ["email", "createdAt", "source", "status"]
     }
   },
   "auth": {
     "providers": ["anonymous"]
   },
   "firestore": {
-    "/suscriptores/{subscriberId}": {
+    "/subscribers/{subscriberId}": {
       "schema": "Subscriber",
       "description": "Colección de fieles que desean recibir sabiduría diaria."
     }

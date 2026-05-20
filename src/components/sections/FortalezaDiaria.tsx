@@ -8,7 +8,7 @@ import { CheckCircle2, Heart, Loader2 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 import { useReveal } from '@/hooks/use-reveal';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { useFirestore } from '@/firebase';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError, type SecurityRuleContext } from '@/firebase/errors';
@@ -28,7 +28,7 @@ export const FortalezaDiaria: React.FC = () => {
       );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!email) {
@@ -53,8 +53,8 @@ export const FortalezaDiaria: React.FC = () => {
 
     if (!db) {
       toast({
-        title: "Error de inicialización",
-        description: "El servicio de fe no está listo. Reintenta en unos segundos.",
+        title: "Error de conexión",
+        description: "El servicio de fe no está disponible en este momento.",
         variant: "destructive",
       });
       return;
@@ -62,39 +62,60 @@ export const FortalezaDiaria: React.FC = () => {
 
     setLoading(true);
 
-    const docRef = doc(db, 'suscriptores', trimmedEmail);
-    const subscriberData = {
-      email: trimmedEmail,
-      createdAt: serverTimestamp(),
-      source: "landing_fortaleza_del_alma"
-    };
-    
-    // Iniciamos la escritura sin usar 'await' para aprovechar la latencia cero de la caché local
-    setDoc(docRef, subscriberData, { merge: true })
-      .catch(async (error) => {
-        // Este bloque se ejecuta en segundo plano si la regla de seguridad falla en el servidor
-        const permissionError = new FirestorePermissionError({
-          path: docRef.path,
-          operation: 'write',
-          requestResourceData: subscriberData
-        } satisfies SecurityRuleContext);
-        
-        errorEmitter.emit('permission-error', permissionError);
-        
-        // Solo mostramos toast de error si es crítico para el usuario saber que falló el servidor
-        // En una landing de suscripción, a menudo la caché local es suficiente para la experiencia.
-      });
+    try {
+      // 1. Verificar si el email ya existe para evitar duplicados y éxito falso
+      const docRef = doc(db, 'subscribers', trimmedEmail);
+      const docSnap = await getDoc(docRef);
 
-    // Actualizamos la UI inmediatamente para una experiencia fluida y cinemática
-    // Esto evita que el botón se quede cargando si la red es lenta.
-    setTimeout(() => {
+      if (docSnap.exists()) {
+        toast({
+          title: "Ya registrado",
+          description: "Este correo ya está consagrado en nuestra comunidad.",
+          variant: "destructive",
+        });
+        setLoading(false);
+        return;
+      }
+
+      // 2. Preparar datos
+      const subscriberData = {
+        email: trimmedEmail,
+        createdAt: serverTimestamp(),
+        source: "landing_page",
+        status: "pending_welcome_email"
+      };
+      
+      // 3. Guardar en Firestore (Awaiting here to ensure real success vs fake success)
+      await setDoc(docRef, subscriberData);
+      
       setSubmitted(true);
-      setLoading(false);
       toast({
         title: "Pacto de Luz Iniciado",
-        description: "🙏 Gracias por unirte a Fortaleza del Alma. Recibirás mensajes de fe y fortaleza.",
+        description: "Gracias por unirte a Fortaleza del Alma. Tu correo ha sido registrado correctamente.",
       });
-    }, 600); // Pequeño retraso para que la animación se aprecie
+    } catch (error: any) {
+      console.error("Error al registrar suscriptor:", error);
+      
+      const errorMessage = error.message || "Hubo un problema al consagrar tu correo. Inténtalo de nuevo.";
+      
+      toast({
+        title: "Error de registro",
+        description: errorMessage,
+        variant: "destructive",
+      });
+
+      // Manejo de errores de permisos para el emisor global
+      if (error.code === 'permission-denied') {
+        const permissionError = new FirestorePermissionError({
+          path: `subscribers/${trimmedEmail}`,
+          operation: 'create',
+          requestResourceData: { email: trimmedEmail }
+        } satisfies SecurityRuleContext);
+        errorEmitter.emit('permission-error', permissionError);
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -144,7 +165,7 @@ export const FortalezaDiaria: React.FC = () => {
               <Button 
                 type="submit" 
                 disabled={loading}
-                className="bg-primary hover:bg-primary/80 text-primary-foreground h-14 md:h-20 px-8 md:px-14 rounded-full md:rounded-[2.5rem] text-base md:text-xl font-bold tracking-widest uppercase transition-all cinematic-glow"
+                className="bg-primary hover:bg-primary/80 text-primary-foreground h-14 md:h-20 px-8 md:px-14 rounded-full md:rounded-[2.5rem] text-base md:text-xl font-bold tracking-widest uppercase transition-all cinematic-glow min-w-[200px]"
               >
                 {loading ? <Loader2 className="h-6 w-6 animate-spin" /> : 'Consagrar'}
               </Button>
@@ -160,7 +181,16 @@ export const FortalezaDiaria: React.FC = () => {
                 <CheckCircle2 className="h-16 w-16 md:h-24 md:w-24 relative" />
               </div>
               <div className="text-2xl md:text-4xl font-headline italic text-white/90">Bienvenido al Refugio.</div>
-              <p className="text-primary/60 font-medium tracking-widest uppercase text-[8px] md:text-xs">Tu viaje comienza con el primer rayo de sol.</p>
+              <p className="text-primary/60 font-medium tracking-widest uppercase text-center text-[10px] md:text-xs">
+                Gracias por unirte a Fortaleza del Alma. Tu correo ha sido registrado correctamente.
+              </p>
+              <Button 
+                variant="ghost" 
+                onClick={() => setSubmitted(false)}
+                className="text-white/20 hover:text-white/40 uppercase tracking-widest text-[8px]"
+              >
+                Registrar otro correo
+              </Button>
             </motion.div>
           )}
           
