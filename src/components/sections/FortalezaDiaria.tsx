@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -98,7 +97,7 @@ export const FortalezaDiaria: React.FC = () => {
 
   return (
     <section ref={ref} className="py-20 md:py-40 relative overflow-hidden bg-background">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(212,175,55,0.05)_0%,_transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(212,175,55,0.03)_0%,_transparent_75%)]" />
       
       <div className="container mx-auto px-6 relative z-10">
         <motion.div 
@@ -119,7 +118,10 @@ export const FortalezaDiaria: React.FC = () => {
             <Heart className="h-8 w-8 md:h-12 md:w-12 text-primary fill-primary/20" />
           </motion.div>
           
-          <div className="space-y-4 md:space-y-6">
+          <div className="space-y-4 md:space-y-6 relative">
+            {/* Subtle radial illumination behind title */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-32 md:h-64 title-radial-glow pointer-events-none -z-10" />
+            
             <h2 className="text-4xl md:text-8xl font-headline text-white leading-tight">Fortaleza Diaria</h2>
             <p className="text-base md:text-2xl text-foreground/50 max-w-2xl mx-auto italic font-light leading-relaxed">
               Recibe cada amanecer una dosis de sabiduría eterna. Una pausa sagrada para elevar tu espíritu antes de que el mundo despierte.
