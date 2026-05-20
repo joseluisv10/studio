@@ -1,10 +1,10 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { CheckCircle2, Heart, Loader2, WifiOff } from 'lucide-react';
+import { CheckCircle2, Heart, Loader2, AlertCircle } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 import { useReveal } from '@/hooks/use-reveal';
@@ -17,9 +17,26 @@ export const FortalezaDiaria: React.FC = () => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [isTestMode, setIsTestMode] = useState(false);
   const { ref, isVisible } = useReveal();
   const db = useFirestore();
+
+  // Prueba de conexión automática al montar el componente
+  useEffect(() => {
+    if (db) {
+      const testRef = doc(db, 'subscribers', 'test_connection');
+      setDoc(testRef, { 
+        test: true, 
+        timestamp: serverTimestamp(),
+        message: "Verificando santuario..." 
+      }, { merge: true })
+      .then(() => {
+        console.log("Firestore connected successfully");
+      })
+      .catch((err) => {
+        console.warn("Firestore connection check pending or restricted:", err.message);
+      });
+    }
+  }, [db]);
 
   const validateEmail = (email: string) => {
     return String(email)
@@ -27,26 +44,6 @@ export const FortalezaDiaria: React.FC = () => {
       .match(
         /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
       );
-  };
-
-  const saveToFallback = (trimmedEmail: string) => {
-    // Respaldo temporal en localStorage para pruebas sin conexión real
-    try {
-      const fallbackKey = 'fortaleza_subscribers_fallback';
-      const existing = JSON.parse(localStorage.getItem(fallbackKey) || '[]');
-      if (!existing.includes(trimmedEmail)) {
-        existing.push({
-          email: trimmedEmail,
-          createdAt: new Date().toISOString(),
-          source: "landing_page_fallback"
-        });
-        localStorage.setItem(fallbackKey, JSON.stringify(existing));
-      }
-      setIsTestMode(true);
-      setSubmitted(true);
-    } catch (e) {
-      console.error("Error saving to fallback storage:", e);
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -74,7 +71,7 @@ export const FortalezaDiaria: React.FC = () => {
 
     setLoading(true);
 
-    // Timeout de seguridad de 10 segundos
+    // Timeout de seguridad de 10 segundos para evitar bloqueos
     const timeoutPromise = new Promise((_, reject) => 
       setTimeout(() => reject(new Error("TIMEOUT")), 10000)
     );
@@ -84,8 +81,9 @@ export const FortalezaDiaria: React.FC = () => {
 
       const firestoreAction = (async () => {
         const docRef = doc(db, 'subscribers', trimmedEmail);
+        
+        // Verificar duplicados antes de guardar
         const docSnap = await getDoc(docRef);
-
         if (docSnap.exists()) {
           return "EXISTS";
         }
@@ -117,35 +115,27 @@ export const FortalezaDiaria: React.FC = () => {
         });
       }
     } catch (error: any) {
-      console.error("Registro fallido:", error);
+      console.error("Error en el registro:", error);
       
-      const isNetworkError = error.message === "TIMEOUT" || 
-                             error.code === 'unavailable' || 
-                             error.message?.includes('offline') ||
-                             error.message?.includes('network');
+      const isConnectionError = error.message === "TIMEOUT" || 
+                                error.code === 'unavailable' || 
+                                error.message?.includes('offline');
 
-      if (isNetworkError) {
-        // Activación de Fallback para entorno de pruebas/offline
-        saveToFallback(trimmedEmail);
-        toast({
-          title: "Consagración en Modo Prueba",
-          description: "No se pudo conectar con Firebase. Tu correo fue recibido en modo prueba local.",
-        });
-      } else {
-        toast({
-          title: "Error de registro",
-          description: "No se pudo conectar con el santuario. Revisa tu conexión.",
-          variant: "destructive",
-        });
+      toast({
+        title: "Error de conexión",
+        description: isConnectionError 
+          ? "No se pudo conectar con la base de datos Firebase." 
+          : "Hubo un problema al procesar tu registro. Revisa tu conexión.",
+        variant: "destructive",
+      });
 
-        if (error.code === 'permission-denied') {
-          const permissionError = new FirestorePermissionError({
-            path: `subscribers/${trimmedEmail}`,
-            operation: 'create',
-            requestResourceData: { email: trimmedEmail }
-          } satisfies SecurityRuleContext);
-          errorEmitter.emit('permission-error', permissionError);
-        }
+      if (error.code === 'permission-denied') {
+        const permissionError = new FirestorePermissionError({
+          path: `subscribers/${trimmedEmail}`,
+          operation: 'create',
+          requestResourceData: { email: trimmedEmail }
+        } satisfies SecurityRuleContext);
+        errorEmitter.emit('permission-error', permissionError);
       }
     } finally {
       setLoading(false);
@@ -212,19 +202,17 @@ export const FortalezaDiaria: React.FC = () => {
             >
               <div className="relative">
                 <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full" />
-                {isTestMode ? <WifiOff className="h-16 w-16 md:h-24 md:w-24 relative" /> : <CheckCircle2 className="h-16 w-16 md:h-24 md:w-24 relative" />}
+                <CheckCircle2 className="h-16 w-16 md:h-24 md:w-24 relative" />
               </div>
               <div className="text-2xl md:text-4xl font-headline italic text-white/90">
-                {isTestMode ? "Recibido en Modo Prueba" : "Bienvenido al Refugio."}
+                Bienvenido al Refugio.
               </div>
               <p className="text-primary/60 font-medium tracking-widest uppercase text-center text-[10px] md:text-xs max-w-md">
-                {isTestMode 
-                  ? "No pudimos conectar con el servidor, pero hemos guardado tu fe localmente para sincronizarla luego."
-                  : "Gracias por unirte a Fortaleza del Alma. Tu correo ha sido registrado correctamente."}
+                Gracias por unirte a Fortaleza del Alma. Tu correo ha sido registrado correctamente.
               </p>
               <Button 
                 variant="ghost" 
-                onClick={() => { setSubmitted(false); setIsTestMode(false); }}
+                onClick={() => setSubmitted(false)}
                 className="text-white/20 hover:text-white/40 uppercase tracking-widest text-[8px]"
               >
                 Registrar otro correo
